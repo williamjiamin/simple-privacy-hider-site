@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Privacy Hider — See what your device reveals</title>
+  <meta name="description" content="Simple Privacy Hider shows the digital fingerprint your iPhone exposes to apps and websites, explains how to reduce it, and lets you experiment with anti-fingerprinting in a sandboxed web view — all on your device. No tracking, no servers." />
+  <style>
+    :root {
+      --bg: #0a1e21;
+      --ink: #ebf4f3;
+      --muted: #94adac;
+      --sage: #54c1b0;
+      --line: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 96px 22px 80px; text-align: center; }
+    a { color: var(--sage); text-decoration: none; }
+    .eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+    h1 { font-size: 40px; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.5px; }
+    .tagline { font-size: 18px; color: #d2e2e0; max-width: 540px; margin: 0 auto 40px; }
+    .features { text-align: left; max-width: 480px; margin: 0 auto 32px; }
+    .feature { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .feature h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+    .feature p { font-size: 14px; color: var(--muted); margin: 0; }
+    .honesty { max-width: 480px; margin: 0 auto; font-size: 13px; color: var(--muted); font-style: italic; }
+    .links { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .links a { margin: 0 12px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Simple Privacy Hider</p>
+    <h1>See what your device reveals.</h1>
+    <p class="tagline">Check the digital fingerprint your iPhone exposes to apps and websites, learn how to shrink it, and experiment with anti-fingerprinting in a sandboxed web view — all on your device. Nothing is ever uploaded.</p>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Check your fingerprint</h3>
+        <p>Inspect the device signals apps and websites can read to recognize you — screen, system, locale, sensors and more.</p>
+      </div>
+      <div class="feature">
+        <h3>See how unique you are</h3>
+        <p>A clear uniqueness score and per-signal breakdown show exactly what makes your device stand out.</p>
+      </div>
+      <div class="feature">
+        <h3>Learn how to harden</h3>
+        <p>Plain-language guidance and direct iOS Settings shortcuts help you reduce what you give away.</p>
+      </div>
+      <div class="feature">
+        <h3>Plan a profile</h3>
+        <p>Build a consistent, randomized, or decoy target profile and apply it yourself.</p>
+      </div>
+      <div class="feature">
+        <h3>Private by design</h3>
+        <p>No accounts, no analytics, no servers. Everything stays on your device.</p>
+      </div>
+    </div>
+
+    <p class="honesty">Honest about limits: a normal app can't change what other apps fingerprint about your device. Simple Privacy Hider shows your exposure and teaches you how to reduce it — the Playground applies strategies only inside its own web view.</p>
+
+    <div class="links">
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Use</a>
+      <a href="mailto:williamjiaminus@gmail.com">Support</a>
+    </div>
+    <p style="color:var(--muted); font-size:13px; margin-top:28px;">© 2026 Lipai Wang</p>
+  </main>
+</body>
+</html>
