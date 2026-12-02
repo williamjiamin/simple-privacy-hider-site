@@ -103,26 +103,83 @@
     }
   }
 
+  function stripNegations(text) {
+    return String(text || "")
+      .replace(/\b(?:zero|no|non)-[a-z0-9_-]+/gi, " ")
+      .replace(/\bavoids?\s+[A-Z0-9_]+/g, " ")
+      .replace(/\b[A-Z0-9_.]+\s+(?:is|are)\s+never\s+(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ")
+      .replace(/\b(?:zero|no|without|never|does not request|not)\b(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ")
+      .replace(/\bdistinct\s+from\s+(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ");
+  }
+
+  function isPermissionOrPackageQuery(q) {
+    return /^[a-z0-9_.-]+$/.test(q) && (q.indexOf("_") !== -1 || q.indexOf(".") !== -1);
+  }
+
   function matchesQuery(app, query) {
     const q = query.trim().toLowerCase();
     if (!q) {
       return true;
     }
+
+    const perms = allPermissions(app);
+    const permTokens = perms.map(function (p) {
+      return [p.name, p.shortName, p.flags || ""].join(" ");
+    });
+    const intentActions = (app.queries && app.queries.intentActions) || [];
+    const queryPackages = (app.queries && app.queries.packages) || [];
+    const endpointNames = (app.networkEndpoints || []).map(function (e) {
+      return e.endpoint || "";
+    });
+
+    if (isPermissionOrPackageQuery(q)) {
+      const strictParts = [
+        app.slug,
+        app.applicationId,
+        app.wearNamespace || "",
+        app.versionName || "",
+        app.ads && app.ads.enabled
+          ? [app.ads.sdk || "", app.ads.umpSdk || "", app.ads.adMobAppId || "", app.ads.adIdDeclared ? "AD_ID" : ""].join(" ")
+          : "",
+        app.billing && app.billing.enabled
+          ? [app.billing.sdk || "", "BILLING"].join(" ")
+          : "",
+        permTokens.join(" "),
+        intentActions.join(" "),
+        queryPackages.join(" "),
+        endpointNames.join(" ")
+      ];
+      return strictParts.join(" ").toLowerCase().indexOf(q) !== -1;
+    }
+
     const parts = [
       app.name,
       app.playDisplayName,
       app.slug,
+      app.repoName,
       app.applicationId,
+      app.wearNamespace || "",
       app.audience,
       app.category,
-      app.shortSummary,
-      app.ads && app.ads.sdk ? app.ads.sdk : "",
-      app.billing && app.billing.sdk ? app.billing.sdk : "",
-      app.analytics && app.analytics.summary ? app.analytics.summary : "",
-      (app.dataCollected || []).join(" "),
-      (app.dataShared || []).join(" "),
-      (app.localProcessing || []).join(" "),
-      allPermissions(app).map(function (p) { return p.name + " " + p.purpose; }).join(" ")
+      app.status,
+      stripNegations(app.shortSummary),
+      app.ads && app.ads.enabled
+        ? [app.ads.sdk || "", app.ads.umpSdk || "", app.ads.adMobAppId || "", "AdMob", "UMP", app.ads.adIdDeclared ? "AD_ID" : ""].join(" ")
+        : "",
+      app.billing && app.billing.enabled
+        ? [app.billing.sdk || "", (app.billing.skus || []).join(" "), "Play Billing", "BILLING"].join(" ")
+        : "",
+      app.analytics && app.analytics.firebase ? "Firebase" : "",
+      app.analytics && app.analytics.crashlytics ? "Crashlytics" : "",
+      stripNegations((app.localProcessing || []).join(" ")),
+      (app.networkEndpoints || []).map(function (e) {
+        return [e.endpoint, e.protocol, e.trigger, e.dataTransmitted].join(" ");
+      }).join(" "),
+      perms.map(function (p) {
+        return p.name + " " + p.shortName + " " + stripNegations(p.purpose);
+      }).join(" "),
+      intentActions.join(" "),
+      queryPackages.join(" ")
     ];
     return parts.join(" ").toLowerCase().indexOf(q) !== -1;
   }
@@ -232,7 +289,7 @@
           "<p><strong>Play Data Safety:</strong> " + escapeHtml(app.dataCollected[0]) + "</p>" +
           "<p><strong>App Store Privacy:</strong> " + escapeHtml(app.applePrivacyAlignment.categories.join(", ")) + "</p>" +
           "<ul class=\"perm-list\" aria-label=\"Permissions for " + escapeHtml(app.name) + "\">" + permHtml + "</ul>" +
-          "<div class=\"hero-actions\" style=\"margin:8px 0 0;\">" +
+          "<div class=\"hero-actions\">" +
             "<a class=\"btn btn-primary\" href=\"." + escapeHtml(app.policyPath) + "\">Full Privacy Policy</a>" +
             "<a class=\"btn btn-ghost\" href=\"./support.html#" + escapeHtml(app.slug) + "\">Deletion &amp; Support</a>" +
           "</div>" +

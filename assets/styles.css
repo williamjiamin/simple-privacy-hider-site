@@ -207,6 +207,10 @@ p {
   margin: 22px 0 34px;
 }
 
+.card .hero-actions {
+  margin: 8px 0 0;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

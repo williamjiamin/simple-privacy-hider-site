@@ -158,6 +158,10 @@ def test_html_metadata_links_and_compliance(rel_path: str, expected_canonical: s
 
     if rel_path == "404.html":
         assert "noindex" in meta_names.get("robots", "").lower()
+        for ref in parser.hrefs + parser.srcs:
+            assert not ref.startswith("./"), f"404.html must not use document-relative './' path: {ref}"
+            if not ref.startswith(("http://", "https://", "mailto:", "#")):
+                assert ref.startswith("/"), f"404.html local reference must be root-relative '/': {ref}"
 
     assert "https://rippaxlabs.com/" in parser.hrefs, f"{rel_path} missing hub link https://rippaxlabs.com/"
     assert "https://rippaxlabs.com/products/" in parser.hrefs, f"{rel_path} missing hub products link"
@@ -306,6 +310,178 @@ def test_styles_wcag_aa_contrast_and_explorer_js_syntax() -> None:
     assert node_bin is not None, "node is required to check assets/explorer.js"
     res = subprocess.run([node_bin, "--check", str(REPO_ROOT / "assets" / "explorer.js")], capture_output=True, text=True)
     assert res.returncode == 0, f"node --check failed: {res.stderr}"
+
+
+def test_404_root_relative_and_csp_no_inline_styles() -> None:
+    html_404 = (REPO_ROOT / "404.html").read_text(encoding="utf-8")
+    assert "./" not in html_404, "404.html must not contain './' relative paths (breaks nested 404 URLs)"
+    assert 'href="/assets/styles.css"' in html_404
+
+    headers = (REPO_ROOT / "_headers").read_text(encoding="utf-8")
+    assert "style-src 'self'" in headers
+
+    explorer_js = (REPO_ROOT / "assets" / "explorer.js").read_text(encoding="utf-8")
+    assert "style=" not in explorer_js.lower(), "assets/explorer.js must not emit inline style= attributes under strict CSP"
+
+    for rel_path in ALL_HTML_PAGES:
+        raw = (REPO_ROOT / rel_path).read_text(encoding="utf-8")
+        assert not re.search(r'\sstyle\s*=\s*["\']', raw, re.IGNORECASE), f"{rel_path} contains inline style= attribute"
+
+    css = (REPO_ROOT / "assets" / "styles.css").read_text(encoding="utf-8")
+    assert ".card .hero-actions" in css
+
+
+def test_explorer_js_search_and_filter_accuracy() -> None:
+    node_bin = shutil.which("node")
+    assert node_bin is not None, "node is required to run assets/explorer.js behavior tests"
+
+    probe_script = r"""
+const fs = require("fs");
+const vm = require("vm");
+const manifest = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const code = fs.readFileSync(process.argv[3], "utf8");
+
+function makeEl(id) {
+  return {
+    id,
+    value: "",
+    textContent: "",
+    _innerHTML: "",
+    hidden: false,
+    dataset: {},
+    attrs: {},
+    listeners: {},
+    setAttribute(k, v) { this.attrs[k] = v; },
+    addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+    querySelectorAll(sel) {
+      if (id === "privacy-explorer" && sel === "[data-filter]") return chips;
+      return [];
+    },
+    get innerHTML() { return this._innerHTML; },
+    set innerHTML(v) { this._innerHTML = v; }
+  };
+}
+
+const chips = ["all", "no-ads", "admob", "kids", "adults", "camera-mic", "bluetooth-nearby", "zero-internet"].map((f) => {
+  const b = makeEl("chip-" + f);
+  b.dataset.filter = f;
+  return b;
+});
+
+const els = {
+  "privacy-explorer": makeEl("privacy-explorer"),
+  "explorer-results": makeEl("explorer-results"),
+  "explorer-status": makeEl("explorer-status"),
+  "explorer-search": makeEl("explorer-search"),
+  "explorer-reset": makeEl("explorer-reset"),
+  "explorer-compare": makeEl("explorer-compare")
+};
+
+const sandbox = {
+  URLSearchParams,
+  window: { location: { search: "", pathname: "/", hash: "" }, history: { replaceState() {} } },
+  document: { getElementById(id) { return els[id] || null; } },
+  fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve(manifest) }),
+  Array, String, Boolean, Promise, RegExp
+};
+
+vm.runInNewContext(code, sandbox);
+
+setTimeout(() => {
+  function runSearch(q) {
+    chips.find((c) => c.dataset.filter === "all").listeners.click[0]();
+    els["explorer-search"].value = q;
+    els["explorer-search"].listeners.input[0]();
+    return [...els["explorer-results"].innerHTML.matchAll(/data-app-slug="([^"]+)"/g)].map((m) => m[1]);
+  }
+  function runFilter(f) {
+    els["explorer-search"].value = "";
+    els["explorer-search"].listeners.input[0]();
+    chips.find((c) => c.dataset.filter === f).listeners.click[0]();
+    return [...els["explorer-results"].innerHTML.matchAll(/data-app-slug="([^"]+)"/g)].map((m) => m[1]);
+  }
+
+  const out = {
+    queries: {
+      AD_ID: runSearch("AD_ID"),
+      BILLING: runSearch("BILLING"),
+      RECORD_AUDIO: runSearch("RECORD_AUDIO"),
+      READ_CALENDAR: runSearch("READ_CALENDAR"),
+      Gemini: runSearch("Gemini"),
+      "Simple Pattern": runSearch("Simple Pattern"),
+      Firebase: runSearch("Firebase"),
+      Crashlytics: runSearch("Crashlytics"),
+      QUERY_ALL_PACKAGES: runSearch("QUERY_ALL_PACKAGES"),
+      "com.williamjiamin.simplemath": runSearch("com.williamjiamin.simplemath"),
+      "com.williamjiamin.simplevibratorai": runSearch("com.williamjiamin.simplevibratorai"),
+      "Wear OS": runSearch("Wear OS"),
+      Kids: runSearch("Kids"),
+      AdMob: runSearch("AdMob"),
+      "Play Billing": runSearch("Play Billing"),
+      relay: runSearch("relay"),
+      xss: runSearch("<script>alert(1)</script>")
+    },
+    filters: {
+      all: runFilter("all"),
+      "no-ads": runFilter("no-ads"),
+      admob: runFilter("admob"),
+      kids: runFilter("kids"),
+      adults: runFilter("adults"),
+      "camera-mic": runFilter("camera-mic"),
+      "bluetooth-nearby": runFilter("bluetooth-nearby"),
+      "zero-internet": runFilter("zero-internet")
+    },
+    renderedHasInlineStyle: /style=/i.test(els["explorer-results"].innerHTML),
+    xssRawScriptInjected: /<script/i.test(els["explorer-results"].innerHTML)
+  };
+  process.stdout.write(JSON.stringify(out));
+}, 20);
+"""
+    res = subprocess.run(
+        [node_bin, "-", str(MANIFEST_PATH), str(REPO_ROOT / "assets" / "explorer.js")],
+        input=probe_script,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, f"explorer.js probe failed: {res.stderr}"
+    data = json.loads(res.stdout)
+
+    assert data["queries"]["AD_ID"] == ["simple-vibrator-ai", "simple-visual-noise", "simple-pattern"]
+    assert data["queries"]["BILLING"] == [
+        "simple-vibrator-ai",
+        "simple-visual-noise",
+        "simple-privacy-hider",
+        "simple-pattern",
+        "simple-math",
+    ]
+    assert data["queries"]["RECORD_AUDIO"] == ["simple-vibrator-ai", "simple-video-editor", "simple-pattern"]
+    assert data["queries"]["READ_CALENDAR"] == ["simple-privacy-hider"]
+    assert data["queries"]["Gemini"] == ["simple-video-editor"]
+    assert data["queries"]["Simple Pattern"] == ["simple-vibrator-ai", "simple-pattern"]
+    assert data["queries"]["Firebase"] == []
+    assert data["queries"]["Crashlytics"] == []
+    assert data["queries"]["QUERY_ALL_PACKAGES"] == []
+    assert data["queries"]["com.williamjiamin.simplemath"] == ["simple-math"]
+    assert data["queries"]["com.williamjiamin.simplevibratorai"] == ["simple-vibrator-ai"]
+    assert data["queries"]["Wear OS"] == ["simple-vibrator-ai"]
+    assert data["queries"]["Kids"] == ["simple-math"]
+    assert data["queries"]["AdMob"] == ["simple-vibrator-ai", "simple-visual-noise", "simple-pattern"]
+    assert len(data["queries"]["Play Billing"]) == 5
+    assert "simple-video-editor" not in data["queries"]["Play Billing"]
+    assert data["queries"]["relay"] == ["simple-vibrator-ai"]
+    assert data["queries"]["xss"] == []
+
+    assert len(data["filters"]["all"]) == 6
+    assert data["filters"]["no-ads"] == ["simple-privacy-hider", "simple-video-editor", "simple-math"]
+    assert data["filters"]["admob"] == ["simple-vibrator-ai", "simple-visual-noise", "simple-pattern"]
+    assert data["filters"]["kids"] == ["simple-math"]
+    assert data["filters"]["adults"] == ["simple-vibrator-ai", "simple-pattern"]
+    assert data["filters"]["camera-mic"] == ["simple-vibrator-ai", "simple-video-editor", "simple-pattern"]
+    assert data["filters"]["bluetooth-nearby"] == ["simple-vibrator-ai", "simple-privacy-hider"]
+    assert data["filters"]["zero-internet"] == ["simple-privacy-hider", "simple-math"]
+
+    assert data["renderedHasInlineStyle"] is False
+    assert data["xssRawScriptInjected"] is False
 
 
 @pytest.mark.skipif(
