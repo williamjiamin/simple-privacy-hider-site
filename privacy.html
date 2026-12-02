@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Simple Privacy Hider</title>
-  <meta name="description" content="Privacy Policy for Simple Privacy Hider. The app collects no personal data; every signal it reads is summarized on your device and never uploaded." />
+  <meta name="description" content="Privacy Policy for Simple Privacy Hider. Device signals are processed locally; optional purchases are handled by the Apple App Store or Google Play." />
   <style>
     :root {
       --bg: #0a1e21;
@@ -41,35 +41,35 @@
   <main class="wrap">
     <p class="eyebrow">Simple Privacy Hider</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: June 25, 2026</p>
+    <p class="updated">Last updated: July 23, 2026</p>
 
     <h2>Overview</h2>
     <p class="lead">Simple Privacy Hider ("the App") is developed by Lipai Wang. The App is built to help you understand your own privacy, so it is private by design. This policy explains what the App accesses, how it is used, and your rights.</p>
 
     <h2>Data Collection</h2>
-    <p>Simple Privacy Hider does not collect, transmit, or share any personal data with the developer, third parties, or external servers. The App has no accounts and no analytics. Everything it reads stays on your device.</p>
+    <p>Simple Privacy Hider does not transmit the device signals it inspects to the developer or a developer-operated server. The App has no developer account system, advertising, or developer analytics. Optional purchase and restore actions communicate with the Apple App Store or Google Play as described below.</p>
 
     <h2>On-Device Data</h2>
-    <p>The App stores a small amount of data locally on your device (using Apple's standard preferences storage), such as your selected target profile, hardening progress, and display preferences. This data is never uploaded, synced to a server, or shared with anyone.</p>
+    <p>The App stores a small amount of data in its private storage on your device, such as your selected target profile, hardening progress, locally derived hashes, and display preferences. This data is never uploaded, synced to a server, or shared with anyone. Android backup and device transfer are disabled for this local progress.</p>
 
     <h2>Permissions the App May Request</h2>
-    <p>The App's "Check" feature shows you what other apps could read from your device. To demonstrate this accurately, it can request read access to the categories below. In every case the App reads only summary information — such as counts and structure — shows it on your device, and never transmits, stores remotely, or shares it. Each permission is optional: you can decline any of them and the rest of the App keeps working, and you can revoke them at any time in iOS Settings.</p>
+    <p>The App's "Check" feature shows you what other apps could read from your device. It may request the optional permissions below only when you open the matching check. In every case the App reads summary information, shows it on your device, and never transmits, stores remotely, or shares it. You can decline any permission and the rest of the App keeps working, and you can revoke it at any time in system Settings.</p>
     <ul>
-      <li><strong>Contacts</strong> — reads only the number of contacts and account structure to illustrate what a contacts-hungry app could learn. Names, numbers, and addresses are not collected.</li>
-      <li><strong>Calendars &amp; Reminders</strong> — reads only counts and list or source names. The contents of your events and reminders are not collected.</li>
-      <li><strong>Photos</strong> — reads only counts and album totals to show what photo-library metadata can reveal. Your images are not read or browsed.</li>
-      <li><strong>Motion &amp; Fitness</strong> — reads motion and step counts on-device to show what motion sensors expose.</li>
-      <li><strong>Media &amp; Apple Music</strong> — reads only library counts to show what a media-aware app could see.</li>
+      <li><strong>Calendars</strong> — reads calendar and nearby event counts. Event titles, notes, and contents are not collected.</li>
+      <li><strong>Location</strong> — displays the most recent system-provided approximate location and accuracy only after permission is granted. It is not retained or uploaded.</li>
+      <li><strong>Nearby devices</strong> — reads Bluetooth adapter state and paired-device count, not message or file contents.</li>
     </ul>
+    <p>On Android, the App deliberately requests no broad contacts, photo, video, audio, physical-activity, precise-location, or legacy external-storage permission. Its contacts and media checks explain minimum-scope system pickers without reading your address book or media library. Its motion check reads only whether step-counter hardware exists, not step counts. It does not read Android ID or another persistent hardware identifier. The clipboard check reads available MIME-type metadata rather than clipboard contents. Some capabilities vary by operating system.</p>
+    <p>The Android installed-app check is limited to a fixed list of explicitly declared, well-known packages. The App does not request broad package visibility, and the result is not uploaded.</p>
 
     <h2>Web Playground</h2>
-    <p>The Playground loads a local test page inside a sandboxed web view to demonstrate anti-fingerprinting strategies. If you choose to load an external website, your device's normal network connection is used to reach that site, subject to that site's own practices. The developer operates no server and receives none of this activity.</p>
+    <p>The Labs or Playground feature loads a local test page inside the App's own web view to demonstrate anti-fingerprinting strategies. Those changes apply only inside that controlled page; they do not change Android, iOS, other apps, or websites opened elsewhere. The developer operates no server and receives none of this activity.</p>
 
     <h2>Analytics &amp; Tracking</h2>
-    <p>Simple Privacy Hider uses no analytics frameworks, advertising SDKs, or tracking technologies. There are no cookies, no telemetry, and no fingerprinting of you sent to any server.</p>
+    <p>Simple Privacy Hider uses no developer analytics framework, advertising SDK, or tracking technology. It does not send the fingerprinting signals shown in the App to a server. The platform store's billing service may process purchase, device, and operational information needed to provide and protect that service under Apple or Google's privacy terms; the developer does not use that information for advertising or profiling.</p>
 
     <h2>Pricing</h2>
-    <p>Simple Privacy Hider is free to download. An optional one-time in-app purchase ("Unlock Everything") unlocks premium features. Purchases are processed by Apple — the developer never receives your payment details. There are no subscriptions and no ads.</p>
+    <p>Simple Privacy Hider is free to download. An optional one-time in-app purchase ("Unlock Everything" or "Premium") unlocks premium features. Purchases are processed by the Apple App Store or Google Play, depending on the platform. The App communicates with the applicable store to load products, complete or restore purchases, and confirm entitlement state. The developer receives product and entitlement state but never receives your payment-card details. There are no subscriptions and no ads.</p>
 
     <h2>Children's Privacy</h2>
     <p>Simple Privacy Hider does not knowingly collect information from children under 13. Because the App collects no personal information, it is suitable for all ages.</p>
