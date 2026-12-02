@@ -409,6 +409,10 @@ setTimeout(() => {
       READ_CALENDAR: runSearch("READ_CALENDAR"),
       Gemini: runSearch("Gemini"),
       "Simple Pattern": runSearch("Simple Pattern"),
+      Media3: runSearch("Media3"),
+      AdaptiveProfile: runSearch("AdaptiveProfile"),
+      "127.0.0.1": runSearch("127.0.0.1"),
+      "com.whatsapp": runSearch("com.whatsapp"),
       Firebase: runSearch("Firebase"),
       Crashlytics: runSearch("Crashlytics"),
       QUERY_ALL_PACKAGES: runSearch("QUERY_ALL_PACKAGES"),
@@ -419,6 +423,24 @@ setTimeout(() => {
       AdMob: runSearch("AdMob"),
       "Play Billing": runSearch("Play Billing"),
       relay: runSearch("relay"),
+      biometric: runSearch("biometric"),
+      "sleep-tracking": runSearch("sleep-tracking"),
+      "data is collected": runSearch("data is collected"),
+      photos: runSearch("photos"),
+      videos: runSearch("videos"),
+      audio: runSearch("audio"),
+      "physical-activity": runSearch("physical-activity"),
+      "precise-location": runSearch("precise-location"),
+      simplevibratorai: runSearch("simplevibratorai"),
+      "uploading audio": runSearch("uploading audio"),
+      "transmitting raw audio": runSearch("transmitting raw audio"),
+      "AD_ID billing": runSearch("AD_ID billing"),
+      "AdMob 18+": runSearch("AdMob 18+"),
+      "Wear OS AD_ID": runSearch("Wear OS AD_ID"),
+      "6\u20138": runSearch("6\u20138"),
+      ads: runSearch("ads"),
+      "no ads": runSearch("no ads"),
+      tracking: runSearch("tracking"),
       xss: runSearch("<script>alert(1)</script>")
     },
     filters: {
@@ -458,6 +480,10 @@ setTimeout(() => {
     assert data["queries"]["READ_CALENDAR"] == ["simple-privacy-hider"]
     assert data["queries"]["Gemini"] == ["simple-video-editor"]
     assert data["queries"]["Simple Pattern"] == ["simple-vibrator-ai", "simple-pattern"]
+    assert data["queries"]["Media3"] == ["simple-visual-noise", "simple-video-editor", "simple-math"]
+    assert data["queries"]["AdaptiveProfile"] == ["simple-vibrator-ai"]
+    assert data["queries"]["127.0.0.1"] == ["simple-video-editor"]
+    assert data["queries"]["com.whatsapp"] == ["simple-privacy-hider"]
     assert data["queries"]["Firebase"] == []
     assert data["queries"]["Crashlytics"] == []
     assert data["queries"]["QUERY_ALL_PACKAGES"] == []
@@ -469,6 +495,33 @@ setTimeout(() => {
     assert len(data["queries"]["Play Billing"]) == 5
     assert "simple-video-editor" not in data["queries"]["Play Billing"]
     assert data["queries"]["relay"] == ["simple-vibrator-ai"]
+    assert data["queries"]["biometric"] == ["simple-vibrator-ai", "simple-pattern"]
+    assert data["queries"]["sleep-tracking"] == []
+    assert data["queries"]["data is collected"] == []
+    assert data["queries"]["photos"] == ["simple-video-editor"]
+    assert "simple-privacy-hider" not in data["queries"]["photos"]
+    assert data["queries"]["videos"] == ["simple-video-editor"]
+    assert "simple-privacy-hider" not in data["queries"]["videos"]
+    assert "simple-privacy-hider" not in data["queries"]["audio"]
+    assert data["queries"]["audio"] == [
+        "simple-vibrator-ai",
+        "simple-visual-noise",
+        "simple-video-editor",
+        "simple-pattern",
+        "simple-math",
+    ]
+    assert data["queries"]["physical-activity"] == []
+    assert data["queries"]["precise-location"] == []
+    assert data["queries"]["simplevibratorai"] == ["simple-vibrator-ai"]
+    assert data["queries"]["uploading audio"] == []
+    assert data["queries"]["transmitting raw audio"] == []
+    assert data["queries"]["AD_ID billing"] == ["simple-vibrator-ai", "simple-visual-noise", "simple-pattern"]
+    assert data["queries"]["AdMob 18+"] == ["simple-vibrator-ai", "simple-pattern"]
+    assert data["queries"]["Wear OS AD_ID"] == ["simple-vibrator-ai"]
+    assert data["queries"]["6\u20138"] == ["simple-math"]
+    assert data["queries"]["ads"] == ["simple-vibrator-ai", "simple-visual-noise", "simple-pattern"]
+    assert data["queries"]["no ads"] == []
+    assert data["queries"]["tracking"] == []
     assert data["queries"]["xss"] == []
 
     assert len(data["filters"]["all"]) == 6

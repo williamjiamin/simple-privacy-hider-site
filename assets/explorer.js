@@ -103,13 +103,19 @@
     }
   }
 
+  function normalizeDashes(text) {
+    return String(text || "").replace(/[\u2013\u2014]/g, "-");
+  }
+
   function stripNegations(text) {
     return String(text || "")
       .replace(/\b(?:zero|no|non)-[a-z0-9_-]+/gi, " ")
       .replace(/\bavoids?\s+[A-Z0-9_]+/g, " ")
-      .replace(/\b[A-Z0-9_.]+\s+(?:is|are)\s+never\s+(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ")
-      .replace(/\b(?:zero|no|without|never|does not request|not)\b(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ")
-      .replace(/\bdistinct\s+from\s+(?:(?!(?:\band\b|\bor\b|[.,;()—])).)+/gi, " ");
+      .replace(/\bdistinct\s+from\s+(?:(?![;()\u2014]|\.(?=\s|$)).)+/gi, " ")
+      .replace(/\b[A-Z0-9_.]+\s+(?:is|are)\s+never\s+(?:(?![;()\u2014]|\.(?=\s|$)).)+/gi, " ")
+      .replace(/\b(?:does|do)\s+not\s+(?:(?![;()\u2014]|\.(?=\s|$)).)+/gi, " ")
+      .replace(/\b(?:no|without|never|not)\b(?:(?![;()\u2014]|\.(?=\s|$)).)+/gi, " ")
+      .replace(/\bzero\b(?:(?!(?:\band\b|\bor\b|[,;()\u2014]|\.(?=\s|$))).)+/gi, " ");
   }
 
   function isPermissionOrPackageQuery(q) {
@@ -117,8 +123,13 @@
   }
 
   function matchesQuery(app, query) {
-    const q = query.trim().toLowerCase();
+    const q = normalizeDashes(query.trim().toLowerCase());
     if (!q) {
+      return true;
+    }
+
+    const tokens = q.split(/\s+/).filter(Boolean);
+    if (tokens.length === 0) {
       return true;
     }
 
@@ -132,27 +143,24 @@
       return e.endpoint || "";
     });
 
-    if (isPermissionOrPackageQuery(q)) {
-      const strictParts = [
-        app.slug,
-        app.applicationId,
-        app.wearNamespace || "",
-        app.versionName || "",
-        app.ads && app.ads.enabled
-          ? [app.ads.sdk || "", app.ads.umpSdk || "", app.ads.adMobAppId || "", app.ads.adIdDeclared ? "AD_ID" : ""].join(" ")
-          : "",
-        app.billing && app.billing.enabled
-          ? [app.billing.sdk || "", "BILLING"].join(" ")
-          : "",
-        permTokens.join(" "),
-        intentActions.join(" "),
-        queryPackages.join(" "),
-        endpointNames.join(" ")
-      ];
-      return strictParts.join(" ").toLowerCase().indexOf(q) !== -1;
-    }
+    const strictText = normalizeDashes([
+      app.slug,
+      app.applicationId,
+      app.wearNamespace || "",
+      app.versionName || "",
+      app.ads && app.ads.enabled
+        ? [app.ads.sdk || "", app.ads.umpSdk || "", app.ads.adMobAppId || "", app.ads.adIdDeclared ? "AD_ID" : ""].join(" ")
+        : "",
+      app.billing && app.billing.enabled
+        ? [app.billing.sdk || "", "BILLING"].join(" ")
+        : "",
+      permTokens.join(" "),
+      intentActions.join(" "),
+      queryPackages.join(" "),
+      endpointNames.join(" ")
+    ].join(" ")).toLowerCase();
 
-    const parts = [
+    const fullText = normalizeDashes([
       app.name,
       app.playDisplayName,
       app.slug,
@@ -180,8 +188,20 @@
       }).join(" "),
       intentActions.join(" "),
       queryPackages.join(" ")
-    ];
-    return parts.join(" ").toLowerCase().indexOf(q) !== -1;
+    ].join(" ")).toLowerCase();
+
+    return tokens.every(function (tok) {
+      if (isPermissionOrPackageQuery(tok)) {
+        return strictText.indexOf(tok) !== -1;
+      }
+      if (tok === "ads") {
+        return Boolean(app.ads && app.ads.enabled) || /\bads\b/.test(fullText);
+      }
+      if (tok === "no") {
+        return /\bno\b/.test(fullText);
+      }
+      return fullText.indexOf(tok) !== -1;
+    });
   }
 
   function badgeClassForAudience(audienceCategory) {
