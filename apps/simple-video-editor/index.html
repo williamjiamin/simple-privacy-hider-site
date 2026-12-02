@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Video Editor Privacy Policy — RippaX Labs</title>
+  <meta name="description" content="Privacy Policy for Simple Video Editor (com.williamjiamin.simplevideoeditor) by RippaX Labs, LLC. All ages, zero ads, zero billing, zero analytics, Rust JNI + Media3 1.10.1 + CameraX 1.6.1, on-device ML Kit Gemini Nano, and 127.0.0.1 loopback ADB bridge." />
+  <link rel="canonical" href="https://privacy.rippaxlabs.com/apps/simple-video-editor/" />
+  <meta property="og:title" content="Simple Video Editor Privacy Policy — RippaX Labs" />
+  <meta property="og:description" content="Local-first video editor privacy policy for Simple Video Editor by RippaX Labs, LLC. Zero ads, zero billing, zero cloud AI fallback." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://privacy.rippaxlabs.com/apps/simple-video-editor/" />
+  <meta property="og:site_name" content="RippaX Labs Privacy Hub" />
+  <link rel="stylesheet" href="../../assets/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rippaxlabs.com/#organization",
+      "name": "RippaX Labs, LLC",
+      "legalName": "RippaX Labs, LLC",
+      "description": "RippaX Labs, LLC is a Delaware Limited Liability Company publishing apps, online courses, interactive labs, developer kits, and books.",
+      "url": "https://rippaxlabs.com/",
+      "email": "privacy@rippaxlabs.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://privacy.rippaxlabs.com/#website",
+      "url": "https://privacy.rippaxlabs.com/",
+      "name": "RippaX Labs Privacy Hub",
+      "publisher": { "@id": "https://rippaxlabs.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://privacy.rippaxlabs.com/apps/simple-video-editor/#webpage",
+      "url": "https://privacy.rippaxlabs.com/apps/simple-video-editor/",
+      "name": "Simple Video Editor Privacy Policy",
+      "description": "Verified manifest, SDK, and Data Safety disclosure for Simple Video Editor (com.williamjiamin.simplevideoeditor).",
+      "isPartOf": { "@id": "https://privacy.rippaxlabs.com/#website" },
+      "publisher": { "@id": "https://rippaxlabs.com/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://privacy.rippaxlabs.com/apps/simple-video-editor/#app",
+      "name": "Simple Video Editor",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Android",
+      "softwareVersion": "1.0.0",
+      "identifier": "com.williamjiamin.simplevideoeditor",
+      "url": "https://privacy.rippaxlabs.com/apps/simple-video-editor/",
+      "publisher": { "@id": "https://rippaxlabs.com/#organization" },
+      "publishingPrinciples": "https://privacy.rippaxlabs.com/apps/simple-video-editor/"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../../index.html"><span class="brand-mark">RX</span><span>RippaX Labs Privacy Hub</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../../index.html">Privacy Hub</a>
+        <a href="../../index.html#explorer">Permission Explorer</a>
+        <a href="../../support.html">Support &amp; Deletion</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="https://rippaxlabs.com/products/">Products</a>
+        <a href="https://rippaxlabs.com/">RippaX Labs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap wrap-narrow">
+    <p class="eyebrow">Android · All Ages · Zero Ads, Zero Billing &amp; Zero Cloud AI</p>
+    <h1>Simple Video Editor Privacy Policy</h1>
+    <p class="updated">Last updated: December 2, 2026 · Published by RippaX Labs, LLC (Delaware Limited Liability Company)</p>
+
+    <div class="meta-grid">
+      <div class="meta-item"><span class="meta-label">Application ID</span><span class="meta-value mono">com.williamjiamin.simplevideoeditor</span></div>
+      <div class="meta-item"><span class="meta-label">Version / SDK</span><span class="meta-value">v1.0.0 (minSdk 26 / targetSdk 36)</span></div>
+      <div class="meta-item"><span class="meta-label">Target Audience</span><span class="meta-value">All ages</span></div>
+      <div class="meta-item"><span class="meta-label">Ads &amp; Billing</span><span class="meta-value">Zero Ads · Zero AD_ID · Zero Billing</span></div>
+      <div class="meta-item"><span class="meta-label">AI Inference</span><span class="meta-value">On-Device Only (Zero Cloud Fallback)</span></div>
+      <div class="meta-item"><span class="meta-label">Backup &amp; Cleartext</span><span class="meta-value">allowBackup=false · cleartext=false</span></div>
+    </div>
+
+    <h2>1. Local-First Media Processing</h2>
+    <p>Simple Video Editor is built by <strong>RippaX Labs, LLC</strong> as a strictly local-first editor powered by the Rust <code>sve-android-core</code> JNI workspace, Jetpack Media3 (<code>1.10.1</code>), CameraX (<code>1.6.1</code>), and <code>gifencoder</code>. There are <strong>no user accounts, no ads, no in-app purchases, no Firebase Analytics, and no developer servers</strong>. Your videos, photos, audio tracks, and timelines stay on your device.</p>
+
+    <h2>2. On-Device AI &amp; Why <code>INTERNET</code> Is Declared</h2>
+    <ul class="clean-list">
+      <li><strong>Zero Cloud AI Inference:</strong> Speech-to-caption uses Android's <code>SpeechRecognizer.createOnDeviceSpeechRecognizer</code>, translation accepts only <code>STATE_ON_DEVICE</code> models, and caption rewrite/autocorrect uses <code>com.google.mlkit:genai-prompt:1.0.0-beta2</code> (Gemini Nano on Android AICore) strictly on-device with zero cloud fallback.</li>
+      <li><strong><code>127.0.0.1</code> Loopback ADB Bridge:</strong> The optional Premiere UXP <code>LocalControlBridge</code> binds exclusively to localhost loopback (<code>127.0.0.1</code>) over USB ADB port forwarding and never listens on public network interfaces.</li>
+      <li><strong>System Model Downloads:</strong> If you explicitly tap to download an on-device Android AICore or speech/translation language pack, Android OS services download that system model over HTTPS.</li>
+    </ul>
+
+    <h2>3. Verified AndroidManifest.xml Permissions</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Purpose &amp; Data Boundary</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">android.permission.CAMERA</td><td>Used only when you open the in-app CameraX recorder to capture clips or photos into your local project.</td></tr>
+          <tr><td class="mono">android.permission.INTERNET</td><td>Used solely for the opt-in <code>127.0.0.1</code> loopback ADB Premiere bridge and explicit user-triggered Android AICore system model downloads.</td></tr>
+          <tr><td class="mono">android.permission.RECORD_AUDIO</td><td>Used only when you record video with audio or capture an in-app voiceover locally.</td></tr>
+          <tr><td class="mono">android.permission.VIBRATE</td><td>Provides subtle tactile feedback during timeline scrubbing and magnetic snapping.</td></tr>
+          <tr><td class="mono">android.permission.WRITE_EXTERNAL_STORAGE</td><td>Scoped to <code>maxSdkVersion="28"</code> for saving exported media on Android 9 and older; Android 10+ uses MediaStore.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Retention, Security Flags &amp; Deletion</h2>
+    <p>Private project files, cache exports, and preferences disable Android backup and device transfer (<code>allowBackup="false"</code>, <code>fullBackupContent="false"</code>, <code>dataExtractionRules</code> exclusion) and block unencrypted cleartext traffic (<code>usesCleartextTraffic="false"</code>). Deleting a project in the editor, clearing app storage, or uninstalling removes all private projects.</p>
+
+    <h2>5. Contact</h2>
+    <p>Privacy questions: <a href="mailto:privacy@rippaxlabs.com">privacy@rippaxlabs.com</a> · App support: <a href="mailto:support@rippaxlabs.com">support@rippaxlabs.com</a> · <a href="../../support.html#simple-video-editor">Support &amp; Deletion Guide</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="../../index.html">Privacy Hub</a>
+        <a href="../../support.html">Support &amp; Deletion</a>
+        <a href="../../terms.html">Terms of Use</a>
+        <a href="../../llms.txt">llms.txt</a>
+        <a href="https://rippaxlabs.com/products/">RippaX Labs Products</a>
+        <a href="https://rippaxlabs.com/">rippaxlabs.com</a>
+      </div>
+      <div>© 2026 RippaX Labs, LLC (Delaware Limited Liability Company) · <a href="mailto:privacy@rippaxlabs.com">privacy@rippaxlabs.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

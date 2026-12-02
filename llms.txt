@@ -1,0 +1,22 @@
+# RippaX Labs Privacy Hub (`privacy.rippaxlabs.com`)
+
+> Official privacy policies, AndroidManifest.xml permission audits, Google Play Data Safety summaries, and Apple App Store Privacy alignment for mobile apps published by **RippaX Labs, LLC** (Delaware Limited Liability Company). Zero Firebase Analytics or Crashlytics across all 6 audited Android apps.
+
+## Hub & Contacts
+- [RippaX Labs Privacy Hub](https://privacy.rippaxlabs.com/): 6-app privacy matrix & interactive permission explorer
+- [Machine-readable Manifest](https://privacy.rippaxlabs.com/data/apps-manifest.json): JSON ground truth covering all 7 `AndroidManifest.xml` files and Gradle SDK dependencies
+- [Support & Data Deletion](https://privacy.rippaxlabs.com/support.html): On-device data erasure steps and support FAQ
+- [Terms of Use](https://privacy.rippaxlabs.com/terms.html): Cross-platform terms under RippaX Labs, LLC
+- [Legacy Simple Privacy Hider Policy](https://privacy.rippaxlabs.com/privacy.html): Backward-compatible root policy URL
+- [RippaX Labs Main Hub](https://rippaxlabs.com/): Courses, kits, products, research, and books
+- [RippaX Labs Products](https://rippaxlabs.com/products/): Complete product directory
+- Privacy inquiries: `privacy@rippaxlabs.com`
+- Support inquiries: `support@rippaxlabs.com`
+
+## Per-App Privacy Policies (`https://privacy.rippaxlabs.com/apps/...`)
+- [Simple Vibrator AI / Play: Simple Pattern](https://privacy.rippaxlabs.com/apps/simple-vibrator-ai/) (`com.williamjiamin.simplevibratorai` + Wear OS `.wear`): **Adults 18+**. AdMob 25.4.0 + UMP 4.0.0 (`AD_ID`), Play Billing 9.1.0, on-device `AdaptiveProfile` AI, local `RECORD_AUDIO` reduction, BLE/Nearby `neverForLocation`, `USE_BIOMETRIC`, optional E2EE WS relay `wss://simplepattern.learn-music-free.com/ws` (30-min room expiry, in-memory IP rate-limit metadata until restart), `allowBackup="false"` phone / `"true"` wear, zero Firebase.
+- [Simple Visual Noise](https://privacy.rippaxlabs.com/apps/simple-visual-noise/) (`com.williamjiamin.simplevisualnoise`): **Ages 13+**. Non-medical sleep & relaxation wellness app. AdMob 25.4.0 + UMP 4.0.0 (`AD_ID`), Play Billing 9.1.0, Media3 1.5.1 foreground playback + Glance widget, zero microphone, zero developer server, `allowBackup="true"`, zero Firebase.
+- [Simple Privacy Hider](https://privacy.rippaxlabs.com/apps/simple-privacy-hider/) (`com.williamjiamin.simpleprivacyhider`): **All ages**. Zero ads, zero `AD_ID`, zero analytics. Rust JNI + sandboxed WebView (`domStorageEnabled=false`), optional local `READ_CALENDAR` / `ACCESS_COARSE_LOCATION` / `BLUETOOTH_CONNECT`, explicit 28-package `<queries>`, Play Billing 9.1.0 (merges `INTERNET` for Play IPC only), `allowBackup="false"`, `usesCleartextTraffic="false"`.
+- [Simple Video Editor](https://privacy.rippaxlabs.com/apps/simple-video-editor/) (`com.williamjiamin.simplevideoeditor`): **All ages**. Zero ads, zero `AD_ID`, zero Billing, zero analytics. Rust JNI + Media3 1.10.1 + CameraX 1.6.1, `CAMERA`/`RECORD_AUDIO`/`VIBRATE`/`WRITE_EXTERNAL_STORAGE` (maxSdk 28), on-device SpeechRecognizer/Translation/ML Kit GenAI Prompt (Gemini Nano) with zero cloud inference, `INTERNET` strictly for `127.0.0.1` ADB loopback Premiere bridge & optional Android AICore system model downloads, `allowBackup="false"`, `usesCleartextTraffic="false"`.
+- [Simple Pattern — Vault Edition](https://privacy.rippaxlabs.com/apps/simple-pattern/) (`com.williamjiamin.simplepattern`): **Parity WIP (PR #3 Held)**, disambiguated from `com.williamjiamin.simplevibratorai`. AdMob 23.0.0 + UMP 2.2.0 (`AD_ID`), `billing-ktx:7.1.1`, `EncryptedFile` AES-256-GCM `MediaVaultService`, `USE_BIOMETRIC`, local `AudioReactiveService`, manifest `CAMERA`/`READ_MEDIA_*`/`READ_EXTERNAL_STORAGE` (maxSdk 32), **explicitly zero Firebase Analytics**, `allowBackup="false"`.
+- [Lantern Island: Kids Math](https://privacy.rippaxlabs.com/apps/simple-math/) (`com.williamjiamin.simplemath`): **Kids / Google Play Families (Ages 6–8)**. Zero ads, zero `AD_ID`, zero tracking/analytics, zero accounts/UGC. Offline `d35a01..03` WebViews (`blockNetworkLoads=true`), `ParentGateChallenge` before Grown-ups & Play Billing 9.1.0, in-app `"Erase on-device learning data"`, `<queries>` `TTS_SERVICE`, Billing merges `INTERNET`/`ACCESS_NETWORK_STATE` for Play IPC only, `allowBackup="true"`.

@@ -3,76 +3,259 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Privacy Hider — See what your device reveals</title>
-  <meta name="description" content="Simple Privacy Hider shows the digital fingerprint your phone exposes, explains how to reduce it, and provides a local anti-fingerprinting lab. No developer tracking or developer servers." />
-  <style>
-    :root {
-      --bg: #0a1e21;
-      --ink: #ebf4f3;
-      --muted: #94adac;
-      --sage: #54c1b0;
-      --line: rgba(255,255,255,0.08);
+  <title>RippaX Labs Privacy Hub — App Permissions, Data Safety &amp; Policies</title>
+  <meta name="description" content="Official privacy portal for RippaX Labs, LLC mobile apps (privacy.rippaxlabs.com). Interactive AndroidManifest.xml permission explorer, Play Data Safety and App Store Privacy summaries, and per-app policies for all 6 Android apps." />
+  <link rel="canonical" href="https://privacy.rippaxlabs.com/" />
+  <meta property="og:title" content="RippaX Labs Privacy Hub — App Permissions, Data Safety &amp; Policies" />
+  <meta property="og:description" content="Manifest-verified privacy disclosures, interactive permission explorer, and Play Data Safety / App Store Privacy alignment for all 6 RippaX Labs Android apps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://privacy.rippaxlabs.com/" />
+  <meta property="og:site_name" content="RippaX Labs Privacy Hub" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rippaxlabs.com/#organization",
+      "name": "RippaX Labs, LLC",
+      "legalName": "RippaX Labs, LLC",
+      "description": "RippaX Labs, LLC is a Delaware Limited Liability Company that publishes apps, online courses, interactive labs, developer kits, and books.",
+      "url": "https://rippaxlabs.com/",
+      "email": "privacy@rippaxlabs.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "privacy",
+          "email": "privacy@rippaxlabs.com"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "support@rippaxlabs.com"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://privacy.rippaxlabs.com/#website",
+      "url": "https://privacy.rippaxlabs.com/",
+      "name": "RippaX Labs Privacy Hub",
+      "publisher": { "@id": "https://rippaxlabs.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://privacy.rippaxlabs.com/#webpage",
+      "url": "https://privacy.rippaxlabs.com/",
+      "name": "RippaX Labs Privacy Hub — App Permissions, Data Safety & Policies",
+      "description": "Unified privacy portal and interactive permission explorer grounded directly in verified AndroidManifest.xml and Gradle dependencies.",
+      "isPartOf": { "@id": "https://privacy.rippaxlabs.com/#website" },
+      "publisher": { "@id": "https://rippaxlabs.com/#organization" }
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 96px 22px 80px; text-align: center; }
-    a { color: var(--sage); text-decoration: none; }
-    .eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
-    h1 { font-size: 40px; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.5px; }
-    .tagline { font-size: 18px; color: #d2e2e0; max-width: 540px; margin: 0 auto 40px; }
-    .features { text-align: left; max-width: 480px; margin: 0 auto 32px; }
-    .feature { padding: 16px 0; border-bottom: 1px solid var(--line); }
-    .feature h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
-    .feature p { font-size: 14px; color: var(--muted); margin: 0; }
-    .honesty { max-width: 480px; margin: 0 auto; font-size: 13px; color: var(--muted); font-style: italic; }
-    .links { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-    .links a { margin: 0 12px; }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
-  <main class="wrap">
-    <p class="eyebrow">Simple Privacy Hider</p>
-    <h1>See what your device reveals.</h1>
-    <p class="tagline">Check the digital fingerprint your phone exposes to apps and websites, learn how to shrink it, and experiment with anti-fingerprinting in a sandboxed web view. Device signals stay on your device.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html" aria-current="page"><span class="brand-mark">RX</span><span>RippaX Labs Privacy Hub</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#matrix">Apps Matrix</a>
+        <a href="#explorer">Permission Explorer</a>
+        <a href="./privacy.html">Simple Privacy Hider</a>
+        <a href="./support.html">Support &amp; Deletion</a>
+        <a href="./terms.html">Terms</a>
+        <a href="https://rippaxlabs.com/products/">Products</a>
+        <a href="https://rippaxlabs.com/">RippaX Labs</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="features">
-      <div class="feature">
-        <h3>Check your fingerprint</h3>
-        <p>Inspect the device signals apps and websites can read to recognize you — screen, system, locale, sensors and more.</p>
-      </div>
-      <div class="feature">
-        <h3>See how unique you are</h3>
-        <p>A clear uniqueness score and per-signal breakdown show exactly what makes your device stand out.</p>
-      </div>
-      <div class="feature">
-        <h3>Learn how to harden</h3>
-        <p>Plain-language guidance and direct system Settings paths help you reduce what you give away.</p>
-      </div>
-      <div class="feature">
-        <h3>Plan a profile</h3>
-        <p>Build a consistent, randomized, or decoy target profile and apply it yourself.</p>
-      </div>
-      <div class="feature">
-        <h3>Private by design</h3>
-        <p>No developer accounts, ads, analytics, or servers. Optional purchases use your platform store.</p>
-      </div>
+  <main id="main" class="wrap">
+    <p class="eyebrow">RippaX Labs, LLC · Ground-Truth Manifest &amp; SDK Disclosures</p>
+    <h1>RippaX Labs Privacy Hub</h1>
+    <p class="lead">Every permission, SDK, network endpoint, age rating, and data-deletion path across all 6 RippaX Labs Android apps (plus Wear OS companion) — audited directly against each app's <code>AndroidManifest.xml</code> and <code>build.gradle.kts</code>.</p>
+    <p class="updated">Audited December 2, 2026 · Zero Firebase Analytics or Crashlytics across all 6 apps · Privacy contact: <a href="mailto:privacy@rippaxlabs.com">privacy@rippaxlabs.com</a></p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#explorer">Launch Permission Explorer</a>
+      <a class="btn btn-ghost" href="./support.html">Data Deletion &amp; Support</a>
+      <a class="btn btn-ghost" href="./data/apps-manifest.json">Download apps-manifest.json</a>
+      <a class="btn btn-ghost" href="https://rippaxlabs.com/products/">All RippaX Labs Products</a>
     </div>
 
-    <p class="honesty">Honest about limits: a normal app can't change what other apps fingerprint about your device. Simple Privacy Hider shows your exposure and teaches you how to reduce it — the Playground applies strategies only inside its own web view.</p>
-
-    <div class="links">
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms of Use</a>
-      <a href="mailto:williamjiaminus@gmail.com">Support</a>
+    <div class="notice-banner">
+      <p><strong>Two "Simple Pattern" Apps Disambiguated:</strong> <code>com.williamjiamin.simplevibratorai</code> (<a href="./apps/simple-vibrator-ai/index.html">Simple Vibrator AI</a>, phone + Wear OS, Adults 18+, Play display name <em>Simple Pattern</em>) and <code>com.williamjiamin.simplepattern</code> (<a href="./apps/simple-pattern/index.html">Simple Pattern Vault Edition</a>, Parity WIP with PR #3 held) are separate packages with distinct SDKs and permissions.</p>
     </div>
-    <p style="color:var(--muted); font-size:13px; margin-top:28px;">© 2026 Lipai Wang</p>
+
+    <section id="matrix" aria-labelledby="matrix-heading">
+      <h2 id="matrix-heading">6-App Privacy &amp; Data-Safety Matrix</h2>
+      <p>Quick comparison of target audience, monetization/ad SDKs, analytics, backup flags, and canonical policy pages.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>App &amp; Package ID</th>
+              <th>Audience</th>
+              <th>Ads / UMP</th>
+              <th>Billing</th>
+              <th>Analytics &amp; Backup</th>
+              <th>Canonical Policy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Simple Vibrator AI</strong> (Play: <em>Simple Pattern</em>)<br><span class="mono">com.williamjiamin.simplevibratorai</span> (+ <code>.wear</code>)</td>
+              <td>Adults 18+</td>
+              <td>AdMob 25.4.0 + UMP 4.0.0 + <code>AD_ID</code></td>
+              <td>Play Billing 9.1.0</td>
+              <td>Zero Firebase · Local AI · Optional E2EE WS relay · <code>allowBackup=false</code> (wear <code>true</code>)</td>
+              <td><a href="./apps/simple-vibrator-ai/index.html">/apps/simple-vibrator-ai/</a></td>
+            </tr>
+            <tr>
+              <td><strong>Simple Visual Noise</strong><br><span class="mono">com.williamjiamin.simplevisualnoise</span></td>
+              <td>Ages 13+ (Non-medical wellness)</td>
+              <td>AdMob 25.4.0 + UMP 4.0.0 + <code>AD_ID</code></td>
+              <td>Play Billing 9.1.0</td>
+              <td>Zero Firebase · Zero mic · Zero developer server · <code>allowBackup=true</code></td>
+              <td><a href="./apps/simple-visual-noise/index.html">/apps/simple-visual-noise/</a></td>
+            </tr>
+            <tr>
+              <td><strong>Simple Privacy Hider</strong><br><span class="mono">com.williamjiamin.simpleprivacyhider</span></td>
+              <td>All ages</td>
+              <td>Zero ads · Zero <code>AD_ID</code></td>
+              <td>Play Billing 9.1.0 (merges <code>INTERNET</code>)</td>
+              <td>Zero Firebase · Rust JNI + 28-pkg <code>&lt;queries&gt;</code> · <code>allowBackup=false</code></td>
+              <td><a href="./apps/simple-privacy-hider/index.html">/apps/simple-privacy-hider/</a> (<a href="./privacy.html">legacy</a>)</td>
+            </tr>
+            <tr>
+              <td><strong>Simple Video Editor</strong><br><span class="mono">com.williamjiamin.simplevideoeditor</span></td>
+              <td>All ages</td>
+              <td>Zero ads · Zero <code>AD_ID</code></td>
+              <td>Zero Billing</td>
+              <td>Zero Firebase · On-device ML Kit Gemini Nano · <code>127.0.0.1</code> bridge · <code>allowBackup=false</code></td>
+              <td><a href="./apps/simple-video-editor/index.html">/apps/simple-video-editor/</a></td>
+            </tr>
+            <tr>
+              <td><strong>Simple Pattern (Vault Edition)</strong><br><span class="mono">com.williamjiamin.simplepattern</span></td>
+              <td>Adults 18+ (Parity WIP, PR #3 Hold)</td>
+              <td>AdMob 23.0.0 + UMP 2.2.0 + <code>AD_ID</code></td>
+              <td>Play Billing 7.1.1</td>
+              <td>Explicitly zero Firebase · AES-256-GCM Vault · <code>allowBackup=false</code></td>
+              <td><a href="./apps/simple-pattern/index.html">/apps/simple-pattern/</a></td>
+            </tr>
+            <tr>
+              <td><strong>Lantern Island: Kids Math</strong><br><span class="mono">com.williamjiamin.simplemath</span></td>
+              <td>Kids / Play Families (Ages 6–8)</td>
+              <td>Zero ads · Zero <code>AD_ID</code></td>
+              <td>Play Billing 9.1.0 behind <code>ParentGateChallenge</code></td>
+              <td>Zero tracking · Offline D35 WebViews · <code>allowBackup=true</code></td>
+              <td><a href="./apps/simple-math/index.html">/apps/simple-math/</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="explorer" aria-labelledby="explorer-heading">
+      <h2 id="explorer-heading">Interactive Permission &amp; Data-Safety Explorer</h2>
+      <p>Filter by privacy profile, audience, or hardware capability, search any Android permission (such as <code>AD_ID</code>, <code>BILLING</code>, <code>READ_CALENDAR</code>, <code>USE_BIOMETRIC</code>, or <code>NEARBY_WIFI_DEVICES</code>), and pin up to two apps for side-by-side comparison.</p>
+
+      <div id="privacy-explorer" class="explorer-box">
+        <div class="explorer-controls">
+          <div class="search-row">
+            <label for="explorer-search" class="skip-link">Search apps or Android permissions</label>
+            <input id="explorer-search" class="search-input" type="search" placeholder="Search permission, package ID, SDK, or feature (e.g. AD_ID, BILLING, READ_CALENDAR, Gemini)..." />
+            <button id="explorer-reset" type="button" class="btn btn-ghost">Reset Filters</button>
+          </div>
+          <div class="chips" role="group" aria-label="Filter apps by privacy profile">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All Apps (6)</button>
+            <button type="button" class="chip" data-filter="no-ads" aria-pressed="false">No Ads / No Tracking</button>
+            <button type="button" class="chip" data-filter="admob" aria-pressed="false">AdMob + UMP</button>
+            <button type="button" class="chip" data-filter="kids" aria-pressed="false">Kids (6–8)</button>
+            <button type="button" class="chip" data-filter="adults" aria-pressed="false">Adults (18+)</button>
+            <button type="button" class="chip" data-filter="camera-mic" aria-pressed="false">Camera / Mic</button>
+            <button type="button" class="chip" data-filter="bluetooth-nearby" aria-pressed="false">Bluetooth / Nearby</button>
+            <button type="button" class="chip" data-filter="zero-internet" aria-pressed="false">Zero App-Manifest Internet</button>
+          </div>
+        </div>
+        <p id="explorer-status" class="explorer-status">Loading verified manifest data...</p>
+        <div id="explorer-compare" class="compare-panel" hidden></div>
+        <div id="explorer-results" class="grid-cards">
+          <article class="card">
+            <h3><a href="./apps/simple-vibrator-ai/index.html">Simple Vibrator AI</a></h3>
+            <p class="mono">com.williamjiamin.simplevibratorai (+ .wear)</p>
+            <p>Adults 18+ · AdMob 25.4.0 + UMP 4.0.0 · Play Billing 9.1.0 · Local AdaptiveProfile AI &amp; optional E2EE WS relay.</p>
+          </article>
+          <article class="card">
+            <h3><a href="./apps/simple-visual-noise/index.html">Simple Visual Noise</a></h3>
+            <p class="mono">com.williamjiamin.simplevisualnoise</p>
+            <p>Ages 13+ · AdMob 25.4.0 + UMP 4.0.0 · Play Billing 9.1.0 · Zero mic · Media3 + Glance.</p>
+          </article>
+          <article class="card">
+            <h3><a href="./apps/simple-privacy-hider/index.html">Simple Privacy Hider</a></h3>
+            <p class="mono">com.williamjiamin.simpleprivacyhider</p>
+            <p>All ages · Zero ads · Play Billing 9.1.0 · Local Rust JNI + sandboxed WebView + 28-package queries.</p>
+          </article>
+          <article class="card">
+            <h3><a href="./apps/simple-video-editor/index.html">Simple Video Editor</a></h3>
+            <p class="mono">com.williamjiamin.simplevideoeditor</p>
+            <p>All ages · Zero ads · Zero Billing · On-device CameraX/Media3/Gemini Nano + 127.0.0.1 loopback bridge.</p>
+          </article>
+          <article class="card">
+            <h3><a href="./apps/simple-pattern/index.html">Simple Pattern (Vault Edition)</a></h3>
+            <p class="mono">com.williamjiamin.simplepattern</p>
+            <p>Parity WIP (PR #3 Hold) · AdMob 23.0.0 + UMP 2.2.0 · AES-256-GCM EncryptedFile vault · Zero Firebase.</p>
+          </article>
+          <article class="card">
+            <h3><a href="./apps/simple-math/index.html">Lantern Island: Kids Math</a></h3>
+            <p class="mono">com.williamjiamin.simplemath</p>
+            <p>Kids / Families Ages 6–8 · Zero ads · Zero tracking · Offline D35 WebViews · ParentGateChallenge before Billing.</p>
+          </article>
+        </div>
+        <noscript>
+          <p><strong>JavaScript is disabled:</strong> All 6 verified privacy policies and permission tables are available directly via the links above and in <a href="./data/apps-manifest.json">data/apps-manifest.json</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section aria-labelledby="governance-heading">
+      <h2 id="governance-heading">Retention, Deletion, Audience &amp; Contact Disclosures</h2>
+      <div class="grid-cards">
+        <article class="card">
+          <h3>Retention &amp; On-Device Deletion</h3>
+          <p>None of our 6 Android apps operate user-account databases. Four apps set <code>allowBackup="false"</code> to prevent cloud backup of sensitive or local vault state. In-app deletion tools include <em>Erase on-device learning data</em> in Lantern Island: Kids Math and Vault/History clearing in Simple Pattern and Simple Vibrator AI.</p>
+        </article>
+        <article class="card">
+          <h3>Child vs. Adult Audience Separation</h3>
+          <p><strong>Lantern Island: Kids Math</strong> (Ages 6–8) ships zero ads, zero <code>AD_ID</code>, offline WebViews (<code>blockNetworkLoads=true</code>), and an adult multiplication gate before Billing. <strong>Simple Vibrator AI</strong> is strictly Adults 18+, and <strong>Simple Visual Noise</strong> is Ages 13+.</p>
+        </article>
+        <article class="card">
+          <h3>Privacy &amp; Support Contacts</h3>
+          <p>Owner: <strong>RippaX Labs, LLC</strong> (Delaware Limited Liability Company). Privacy &amp; deletion requests: <a href="mailto:privacy@rippaxlabs.com">privacy@rippaxlabs.com</a> · Technical support: <a href="mailto:support@rippaxlabs.com">support@rippaxlabs.com</a> · <a href="./support.html">Full Support Guide</a>.</p>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="./privacy.html">Simple Privacy Hider (Legacy URL)</a>
+        <a href="./support.html">Support &amp; Deletion</a>
+        <a href="./terms.html">Terms of Use</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <a href="https://rippaxlabs.com/products/">RippaX Labs Products</a>
+        <a href="https://rippaxlabs.com/">rippaxlabs.com</a>
+      </div>
+      <div>© 2026 RippaX Labs, LLC (Delaware Limited Liability Company) · <a href="mailto:privacy@rippaxlabs.com">privacy@rippaxlabs.com</a> · <a href="mailto:support@rippaxlabs.com">support@rippaxlabs.com</a></div>
+    </div>
+  </footer>
+
+  <script src="./assets/explorer.js" defer></script>
 </body>
 </html>
