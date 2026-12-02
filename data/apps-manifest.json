@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastAudited": "2026-12-02",
+  "organization": {
+    "name": "RippaX Labs, LLC",
+    "legalForm": "Delaware Limited Liability Company",
+    "id": "https://rippaxlabs.com/#organization",
+    "hubUrl": "https://rippaxlabs.com/",
+    "productsUrl": "https://rippaxlabs.com/products/",
+    "privacyUrl": "https://privacy.rippaxlabs.com/",
+    "privacyEmail": "privacy@rippaxlabs.com",
+    "supportEmail": "support@rippaxlabs.com"
+  },
+  "apps": [
+    {
+      "slug": "simple-vibrator-ai",
+      "name": "Simple Vibrator AI",
+      "playDisplayName": "Simple Pattern",
+      "repoName": "Simple-Vibrator-AI-Android",
+      "applicationId": "com.williamjiamin.simplevibratorai",
+      "wearNamespace": "com.williamjiamin.simplevibratorai.wear",
+      "versionName": "1.1.2",
+      "versionCode": 5,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": "1.1.0",
+      "wearVersionCode": 20002,
+      "wearMinSdk": 30,
+      "wearTargetSdk": 35,
+      "category": "Lifestyle / Haptics & Companion",
+      "audience": "Adults 18+",
+      "audienceCategory": "adults_18",
+      "status": "Active",
+      "policyPath": "/apps/simple-vibrator-ai/",
+      "legacyPolicyUrl": "https://williamjiamin.github.io/Simple-Pattern/privacy.html",
+      "shortSummary": "18+ haptic pattern & companion app (phone + Wear OS) with on-device heuristic AdaptiveProfile, local audio-reactive frequency analysis, optional E2EE WebSocket relay, AdMob + UMP, and Play Billing.",
+      "ads": {
+        "enabled": true,
+        "sdk": "com.google.android.gms:play-services-ads:25.4.0",
+        "umpSdk": "com.google.android.ump:user-messaging-platform:4.0.0",
+        "adMobAppId": "ca-app-pub-2188609218883864~7269468230",
+        "adIdDeclared": true,
+        "consentPath": "Settings > Privacy choices"
+      },
+      "billing": {
+        "enabled": true,
+        "sdk": "com.android.billingclient:billing:9.1.0",
+        "skus": [
+          "premium_weekly ($2.99/wk)",
+          "premium_lifetime ($19.99)",
+          "remove_ads (legacy)"
+        ],
+        "parentGateRequired": false
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Zero Firebase Analytics, zero Crashlytics, and zero cloud AI APIs. 'AdaptiveProfile' AI recommendations run purely on local usage histograms."
+      },
+      "backup": {
+        "allowBackup": false,
+        "wearAllowBackup": true,
+        "usesCleartextTraffic": null,
+        "summary": "Phone app disables cloud backup and device transfer (allowBackup=false); Wear OS companion module sets allowBackup=true for local watch preferences."
+      },
+      "permissions": [
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Required by Google Mobile Ads (AdMob), UMP consent, Google Play Billing, and optional user-initiated E2EE remote-control WebSocket relay sessions.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "android.permission.RECORD_AUDIO",
+          "shortName": "RECORD_AUDIO",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Optional music/sound-reactive haptic mode; audio is reduced on-device to amplitude and frequency features and raw audio is never recorded or uploaded.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.MODIFY_AUDIO_SETTINGS",
+          "shortName": "MODIFY_AUDIO_SETTINGS",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Coordinates local audio-session routing during sound-reactive vibration modes.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.VIBRATE",
+          "shortName": "VIBRATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Drives on-device vibration motor waveforms and haptic patterns.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "com.google.android.gms.permission.AD_ID",
+          "shortName": "AD_ID",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used by Google Mobile Ads SDK (25.4.0) with UMP consent (4.0.0) for ad delivery, measurement, and fraud prevention on the free tier.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "com.android.vending.BILLING",
+          "shortName": "BILLING",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Processes optional subscriptions and one-time upgrades through Google Play Billing (9.1.0).",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "android.permission.USE_BIOMETRIC",
+          "shortName": "USE_BIOMETRIC",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Optional local app-lock gate using Android BiometricPrompt; biometric credentials never leave the OS keystore.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH_SCAN",
+          "shortName": "BLUETOOTH_SCAN",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": "neverForLocation",
+          "purpose": "Discovers compatible Bluetooth Low Energy haptic accessories with neverForLocation asserted so scan results are not used for physical location.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH_CONNECT",
+          "shortName": "BLUETOOTH_CONNECT",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Connects and sends local control commands to paired BLE haptic devices.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH_ADVERTISE",
+          "shortName": "BLUETOOTH_ADVERTISE",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Supports local peer discovery for Nearby Connections remote control.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH",
+          "shortName": "BLUETOOTH",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": 30,
+          "flags": null,
+          "purpose": "Legacy Bluetooth access required only on Android 11 (API 30) and lower for accessory pairing.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH_ADMIN",
+          "shortName": "BLUETOOTH_ADMIN",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": 30,
+          "flags": null,
+          "purpose": "Legacy Bluetooth discovery control required only on Android 11 (API 30) and lower.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.ACCESS_WIFI_STATE",
+          "shortName": "ACCESS_WIFI_STATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Supports Google Play Services Nearby Connections local peer-to-peer remote sessions.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.CHANGE_WIFI_STATE",
+          "shortName": "CHANGE_WIFI_STATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Allows Nearby Connections to establish local Wi-Fi Direct / peer links when invited by the user.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.ACCESS_COARSE_LOCATION",
+          "shortName": "ACCESS_COARSE_LOCATION",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": 30,
+          "flags": null,
+          "purpose": "Legacy Android requirement (API <= 30 only) to run Bluetooth/Nearby peer discovery; the app does not track or upload GPS coordinates.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.ACCESS_FINE_LOCATION",
+          "shortName": "ACCESS_FINE_LOCATION",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": 30,
+          "flags": null,
+          "purpose": "Legacy Android requirement (API <= 30 only) for Nearby Connections Wi-Fi/BLE peer discovery; location is never transmitted to developer servers.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.NEARBY_WIFI_DEVICES",
+          "shortName": "NEARBY_WIFI_DEVICES",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": "neverForLocation",
+          "purpose": "Android 13+ local peer discovery for Nearby Connections with neverForLocation asserted.",
+          "dataLeavesDevice": false
+        }
+      ],
+      "wearPermissions": [
+        {
+          "name": "android.permission.WAKE_LOCK",
+          "shortName": "WAKE_LOCK",
+          "module": "wear",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Keeps the Wear OS watch haptic session active while a pattern plays.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.VIBRATE",
+          "shortName": "VIBRATE",
+          "module": "wear",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Drives the Wear OS watch vibration actuator locally and relays watch-to-phone controls over Google Play Services Wearable.",
+          "dataLeavesDevice": false
+        }
+      ],
+      "mergedPermissions": [],
+      "queries": {
+        "packages": [],
+        "intentActions": []
+      },
+      "localProcessing": [
+        "On-device heuristic AdaptiveProfile calculates pattern suggestions solely from local usage histograms and intensity preferences.",
+        "Audio-reactive mode reduces microphone input locally into amplitude/frequency features without storing or transmitting raw audio.",
+        "Biometric lock uses Android BiometricPrompt + EncryptedSharedPreferences / Android Keystore locally.",
+        "Wear OS companion communicates locally over Play Services Wearable MessageClient (/sv/)."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "Google AdMob & UMP SDK (Google LLC)",
+          "protocol": "HTTPS",
+          "trigger": "Free tier ad requests & regional privacy consent form",
+          "dataTransmitted": "IP-derived approximate location, app interactions, diagnostics, Advertising ID (AD_ID) / device identifiers"
+        },
+        {
+          "endpoint": "Google Play Billing (Google LLC)",
+          "protocol": "Play IPC / HTTPS",
+          "trigger": "Optional premium purchase or restore",
+          "dataTransmitted": "Store product tokens and entitlement verification"
+        },
+        {
+          "endpoint": "Optional E2EE Remote Relay (wss://simplepattern.learn-music-free.com/ws)",
+          "protocol": "WSS (TLS) + P-256 ECDH / HKDF-SHA256 / AES-GCM",
+          "trigger": "Only when user explicitly creates or joins a remote-control room",
+          "dataTransmitted": "Random room code (30-min expiry), session timestamps, P-256 public key, AES-GCM ciphertext payloads, and connection IP for rate limiting (in-memory IP rate-limit metadata persists until relay restart)"
+        }
+      ],
+      "dataCollected": [
+        "Google AdMob / UMP (required SDK behavior on free tier unless opted out regionally via Settings > Privacy choices): IP-based approximate location, app interactions, crash/performance diagnostics, and device/Advertising IDs.",
+        "Optional E2EE Relay (only when user opens a remote room): ephemeral room code, timestamps, public key, encrypted payloads, and connection IP for rate limiting."
+      ],
+      "dataShared": [
+        "Google LLC (AdMob / UMP & Google Play Billing) for advertising, consent enforcement, fraud prevention, and purchase fulfillment."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "Aligned with App Store 17+ / 18+ rating: discloses third-party AdMob advertising/diagnostics/IDs and optional E2EE relay transport without developer user accounts.",
+        "categories": [
+          "Identifiers (Device ID for third-party advertising on free tier)",
+          "Location (Coarse IP-derived approximate location via AdMob)",
+          "Usage Data & Diagnostics (AdMob interactions and performance diagnostics)"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Local presets, usage histograms, and biometric preferences stay on-device (allowBackup=false on phone). Optional E2EE relay rooms expire after 30 minutes; connection IP rate-limit counters stay in server memory until relay process restart.",
+        "inAppControls": [
+          "Settings > Privacy choices (reopen UMP consent form where applicable)",
+          "Clear local patterns, history, and AdaptiveProfile data in app settings"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall removes all local data; revoke RECORD_AUDIO, BLUETOOTH_*, or NEARBY_WIFI_DEVICES anytime in system permissions."
+      },
+      "specialNotes": [
+        "Audience is strictly Adults (18+). Any legacy under-13 boilerplate in older bundled HTML files is superseded by this 18+ disclosure.",
+        "Play display name is 'Simple Pattern' (package com.williamjiamin.simplevibratorai), distinct from the parity-WIP package com.williamjiamin.simplepattern.",
+        "Zero Firebase Analytics or cloud LLM/AI inference APIs are compiled into the app."
+      ]
+    },
+    {
+      "slug": "simple-visual-noise",
+      "name": "Simple Visual Noise",
+      "playDisplayName": "Simple Visual Noise",
+      "repoName": "SimpleVisualNoise-android",
+      "applicationId": "com.williamjiamin.simplevisualnoise",
+      "wearNamespace": null,
+      "versionName": "1.1.0",
+      "versionCode": 2,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": null,
+      "wearVersionCode": null,
+      "wearMinSdk": null,
+      "wearTargetSdk": null,
+      "category": "Health & Wellness (Sleep & Relaxation, Non-Medical)",
+      "audience": "Ages 13+",
+      "audienceCategory": "teen_13_plus",
+      "status": "Active",
+      "policyPath": "/apps/simple-visual-noise/",
+      "legacyPolicyUrl": "https://williamjiamin.github.io/simple-visual-noise-web/legal/privacy-policy.html",
+      "shortSummary": "Procedural audio/visual noise & sleep relaxation app (13+, non-medical) using Media3 foreground playback, Glance home-screen widgets, AdMob + UMP, and Play Billing — zero microphone and zero developer servers.",
+      "ads": {
+        "enabled": true,
+        "sdk": "com.google.android.gms:play-services-ads:25.4.0",
+        "umpSdk": "com.google.android.ump:user-messaging-platform:4.0.0",
+        "adMobAppId": "ca-app-pub-2188609218883864~9688750035",
+        "adIdDeclared": true,
+        "consentPath": "Settings > Privacy choices"
+      },
+      "billing": {
+        "enabled": true,
+        "sdk": "com.android.billingclient:billing:9.1.0",
+        "skus": [
+          "premium_upgrade ($2.99 one-time)",
+          "remove_ads (legacy)"
+        ],
+        "parentGateRequired": false
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Zero Firebase, zero Crashlytics, zero OkHttp/custom telemetry, and zero developer backend servers."
+      },
+      "backup": {
+        "allowBackup": true,
+        "wearAllowBackup": null,
+        "usesCleartextTraffic": null,
+        "summary": "allowBackup=true so non-sensitive sound mixes and visual preset preferences can restore via Android backup if enabled by the user."
+      },
+      "permissions": [
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used strictly by Google Mobile Ads (AdMob), UMP consent, and Google Play Billing; the app has no developer servers.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "android.permission.FOREGROUND_SERVICE",
+          "shortName": "FOREGROUND_SERVICE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Allows uninterrupted background noise and sleep timer playback with media notification controls.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "shortName": "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Declares Android 14+ foreground media playback type for Media3 noise and ambient sound sessions.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.WAKE_LOCK",
+          "shortName": "WAKE_LOCK",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Prevents CPU sleep interruption during active ambient sound playback and sleep timers.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "com.android.vending.BILLING",
+          "shortName": "BILLING",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Processes optional one-time ad-removal / premium upgrade via Google Play Billing (9.1.0).",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "com.google.android.gms.permission.AD_ID",
+          "shortName": "AD_ID",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used by Google Mobile Ads SDK (25.4.0) with UMP consent (4.0.0) for ad delivery and measurement.",
+          "dataLeavesDevice": true
+        }
+      ],
+      "wearPermissions": [],
+      "mergedPermissions": [],
+      "queries": {
+        "packages": [],
+        "intentActions": []
+      },
+      "localProcessing": [
+        "All procedural noise colors, binaural/isochronic/monaural tones, shaders/visualizers, mixes, and Glance widget states run 100% locally.",
+        "Zero microphone access (RECORD_AUDIO is never requested or declared).",
+        "No personal health, biometric, or sleep-tracking data is collected or transmitted."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "Google AdMob & UMP SDK (Google LLC)",
+          "protocol": "HTTPS",
+          "trigger": "Free tier ad delivery & regional UMP consent",
+          "dataTransmitted": "IP-derived approximate location, app interactions, diagnostics, Advertising ID (AD_ID) / device IDs"
+        },
+        {
+          "endpoint": "Google Play Billing (Google LLC)",
+          "protocol": "Play IPC / HTTPS",
+          "trigger": "Optional one-time premium purchase or restore",
+          "dataTransmitted": "Purchase tokens and entitlement state"
+        }
+      ],
+      "dataCollected": [
+        "No data collected by RippaX Labs, LLC developer servers.",
+        "Google AdMob / UMP SDK collects/transmits IP-derived approximate location, app interactions, diagnostics, and device/Advertising IDs on ad-supported tiers."
+      ],
+      "dataShared": [
+        "Google LLC (AdMob / UMP and Google Play Billing) for advertising, consent, and purchase fulfillment."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "Discloses third-party AdMob advertising/diagnostics/IDs on free tier; zero health data, zero developer accounts, and zero mic access.",
+        "categories": [
+          "Identifiers (Device ID for third-party advertising on free tier)",
+          "Location (Coarse IP-derived approximate location via AdMob)",
+          "Usage Data & Diagnostics (AdMob interactions and diagnostics)"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Mixes and DataStore preferences are stored locally on your device (with standard Android backup enabled via allowBackup=true). RippaX Labs operates no servers retaining user records.",
+        "inAppControls": [
+          "Settings > Privacy choices (manage UMP regional ad consent)",
+          "Delete custom mixes or reset preferences inside the app"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall removes local DataStore presets."
+      },
+      "specialNotes": [
+        "Target audience is Ages 13+ (13-15, 16-17, and 18+).",
+        "Play Console Health declaration covers Sleep Management and Stress/Relaxation as a non-medical wellness tool with zero health-data access.",
+        "Zero microphone permission and zero Firebase Analytics."
+      ]
+    },
+    {
+      "slug": "simple-privacy-hider",
+      "name": "Simple Privacy Hider",
+      "playDisplayName": "SimplePrivacyHider",
+      "repoName": "SimplePrivacyHider-android",
+      "applicationId": "com.williamjiamin.simpleprivacyhider",
+      "wearNamespace": null,
+      "versionName": "1.0.0",
+      "versionCode": 1,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": null,
+      "wearVersionCode": null,
+      "wearMinSdk": null,
+      "wearTargetSdk": null,
+      "category": "Tools / Privacy Education",
+      "audience": "All ages",
+      "audienceCategory": "all_ages",
+      "status": "Active",
+      "policyPath": "/apps/simple-privacy-hider/",
+      "legacyPolicyUrl": "https://williamjiamin.github.io/simple-privacy-hider-site/privacy.html",
+      "shortSummary": "Zero-ads, zero-analytics local device-fingerprint inspector (Rust JNI + sandboxed WebView) with optional summary-only permission checks, 28-package explicit <queries>, and Play Billing.",
+      "ads": {
+        "enabled": false,
+        "sdk": null,
+        "umpSdk": null,
+        "adMobAppId": null,
+        "adIdDeclared": false,
+        "consentPath": null
+      },
+      "billing": {
+        "enabled": true,
+        "sdk": "com.android.billingclient:billing:9.1.0",
+        "skus": [
+          "simpleprivacyhider_premium",
+          "remove_ads (legacy)"
+        ],
+        "parentGateRequired": false
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Zero ads, zero AD_ID, zero UMP, zero Firebase, and zero developer analytics or servers."
+      },
+      "backup": {
+        "allowBackup": false,
+        "wearAllowBackup": null,
+        "usesCleartextTraffic": false,
+        "summary": "allowBackup=false, fullBackupContent=false, dataExtractionRules excludes all private files/databases/prefs, and usesCleartextTraffic=false."
+      },
+      "permissions": [
+        {
+          "name": "android.permission.ACCESS_NETWORK_STATE",
+          "shortName": "ACCESS_NETWORK_STATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Inspects local connectivity status (Wi-Fi/cellular availability) on-device for the fingerprint exposure dashboard and Play Billing readiness.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.READ_CALENDAR",
+          "shortName": "READ_CALENDAR",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Optional user-triggered check that displays local calendar and upcoming event counts only; event titles, notes, and attendees are never read or uploaded.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.ACCESS_COARSE_LOCATION",
+          "shortName": "ACCESS_COARSE_LOCATION",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Optional user-triggered check displaying the system's cached approximate location and accuracy locally to illustrate exposure; never retained or transmitted.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH",
+          "shortName": "BLUETOOTH",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": 30,
+          "flags": null,
+          "purpose": "Legacy Bluetooth adapter state check on Android 11 (API 30) and lower when running the Nearby devices check.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.BLUETOOTH_CONNECT",
+          "shortName": "BLUETOOTH_CONNECT",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Optional user-triggered check reading local Bluetooth adapter state and paired-device count only; never inspects messages or files.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "com.android.vending.BILLING",
+          "shortName": "BILLING",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Processes optional one-time Premium unlock and purchase restoration via Google Play Billing (9.1.0).",
+          "dataLeavesDevice": true
+        }
+      ],
+      "wearPermissions": [],
+      "mergedPermissions": [
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET (merged by billing:9.1.0)",
+          "module": "merged",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Not declared in app source AndroidManifest.xml; merged into release builds by com.android.billingclient:billing:9.1.0 solely for Google Play Store purchase IPC.",
+          "dataLeavesDevice": true
+        }
+      ],
+      "queries": {
+        "packages": [
+          "com.whatsapp",
+          "org.telegram.messenger",
+          "org.thoughtcrime.securesms",
+          "com.facebook.orca",
+          "com.instagram.android",
+          "com.twitter.android",
+          "com.zhiliaoapp.musically",
+          "com.snapchat.android",
+          "com.linkedin.android",
+          "com.reddit.frontpage",
+          "com.discord",
+          "com.Slack",
+          "us.zoom.videomeetings",
+          "com.microsoft.teams",
+          "com.google.android.youtube",
+          "com.spotify.music",
+          "com.netflix.mediaclient",
+          "com.google.android.apps.maps",
+          "com.waze",
+          "com.ubercab",
+          "com.android.chrome",
+          "org.mozilla.firefox",
+          "com.google.android.gm",
+          "com.microsoft.office.outlook",
+          "com.paypal.android.p2pmobile",
+          "com.venmo",
+          "com.github.android",
+          "com.facebook.katana"
+        ],
+        "intentActions": []
+      },
+      "localProcessing": [
+        "Rust JNI core (libsimple_privacy_hider_core.so) computes fingerprint uniqueness and local hashes strictly on-device.",
+        "Web Playground / Labs load local probe HTML against https://simpleprivacyhider.invalid/ inside an isolated WebView (domStorageEnabled=false, allowFileAccess=false, allowContentAccess=false).",
+        "Explicit 28-package <queries> list avoids QUERY_ALL_PACKAGES while showing installed-app surface locally.",
+        "Does not request contacts, photos, videos, audio, physical-activity, or precise-location permissions."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "Google Play Billing / Apple App Store",
+          "protocol": "Store IPC / HTTPS",
+          "trigger": "Optional one-time Unlock Everything / Premium purchase or restore",
+          "dataTransmitted": "Store product tokens and entitlement state handled by Google or Apple"
+        }
+      ],
+      "dataCollected": [
+        "None by RippaX Labs, LLC. All inspected signals, target profiles, hardening progress, and local hashes remain on-device."
+      ],
+      "dataShared": [
+        "None for advertising or analytics. Store purchase tokens are processed directly by Google Play or Apple App Store."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "App Store Privacy Nutrition Label: Data Not Collected (local-only educational fingerprint inspector; store IAP handled by Apple).",
+        "categories": [
+          "Data Not Collected"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Local target profiles, hardening checklists, and derived hashes are stored in private app storage with allowBackup=false and fullBackupContent=false. Uninstalling or clearing app storage permanently erases them.",
+        "inAppControls": [
+          "Reset local hardening progress or profile target inside the app"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall removes all local data; optional permissions can be denied or revoked anytime."
+      },
+      "specialNotes": [
+        "Backward-compatible /privacy.html, /support.html, and /terms.html at root remain live for existing in-app links alongside canonical /apps/simple-privacy-hider/.",
+        "Honest limits: the app cannot alter what external apps or browsers read outside its own sandboxed WebView."
+      ]
+    },
+    {
+      "slug": "simple-video-editor",
+      "name": "Simple Video Editor",
+      "playDisplayName": "Simple Video Editor",
+      "repoName": "SimpleVideoEditor-android",
+      "applicationId": "com.williamjiamin.simplevideoeditor",
+      "wearNamespace": null,
+      "versionName": "1.0.0",
+      "versionCode": 1,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": null,
+      "wearVersionCode": null,
+      "wearMinSdk": null,
+      "wearTargetSdk": null,
+      "category": "Video Players & Editors",
+      "audience": "All ages",
+      "audienceCategory": "all_ages",
+      "status": "Active",
+      "policyPath": "/apps/simple-video-editor/",
+      "legacyPolicyUrl": null,
+      "shortSummary": "Local-first video editor (Rust JNI + Media3 1.10.1 + CameraX 1.6.1) with zero ads, zero billing, zero analytics, on-device-only ML Kit GenAI Prompt (Gemini Nano), and 127.0.0.1 loopback ADB bridge.",
+      "ads": {
+        "enabled": false,
+        "sdk": null,
+        "umpSdk": null,
+        "adMobAppId": null,
+        "adIdDeclared": false,
+        "consentPath": null
+      },
+      "billing": {
+        "enabled": false,
+        "sdk": null,
+        "skus": [],
+        "parentGateRequired": false
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Zero ads, zero AD_ID, zero Play Billing, zero Firebase, and zero cloud AI inference fallback."
+      },
+      "backup": {
+        "allowBackup": false,
+        "wearAllowBackup": null,
+        "usesCleartextTraffic": false,
+        "summary": "allowBackup=false, fullBackupContent=false, dataExtractionRules excludes all private project files/databases/prefs, and usesCleartextTraffic=false."
+      },
+      "permissions": [
+        {
+          "name": "android.permission.CAMERA",
+          "shortName": "CAMERA",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used only when the user opens the in-app CameraX recorder to shoot video or photos locally into their project.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used strictly for (1) the opt-in Premiere/pro bridge socket bound exclusively to device loopback 127.0.0.1 over ADB port forwarding, and (2) explicit user-initiated Android AICore system model downloads.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.RECORD_AUDIO",
+          "shortName": "RECORD_AUDIO",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used only when the user records video with sound or captures an in-app voiceover locally.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.VIBRATE",
+          "shortName": "VIBRATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Provides subtle tactile timeline scrubbing and snap feedback during editing.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.WRITE_EXTERNAL_STORAGE",
+          "shortName": "WRITE_EXTERNAL_STORAGE",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": 28,
+          "flags": null,
+          "purpose": "Saves exported videos and GIFs on legacy Android 9 (API 28) and older devices; Android 10+ uses scoped MediaStore exports.",
+          "dataLeavesDevice": false
+        }
+      ],
+      "wearPermissions": [],
+      "mergedPermissions": [],
+      "queries": {
+        "packages": [],
+        "intentActions": []
+      },
+      "localProcessing": [
+        "Rust workspace (sve-android-core), Media3 Transformer (1.10.1), CameraX (1.6.1), and GifEncoder process timelines, frames, audio, and exports locally.",
+        "Speech-to-captions uses SpeechRecognizer.createOnDeviceSpeechRecognizer; translation accepts STATE_ON_DEVICE models only.",
+        "Caption autocorrect/rewrite uses com.google.mlkit:genai-prompt (Gemini Nano via Android AICore) strictly on-device with zero cloud inference fallback."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "127.0.0.1 Loopback LocalControlBridge (ADB forward)",
+          "protocol": "Localhost TCP/HTTP (127.0.0.1 only)",
+          "trigger": "Opt-in developer/pro Premiere bridge toggle",
+          "dataTransmitted": "Local project timeline commands over USB/ADB loopback; never transmitted to remote internet servers"
+        },
+        {
+          "endpoint": "Android System AICore / Speech / ML Kit Model Delivery (Google OS)",
+          "protocol": "HTTPS (OS-managed)",
+          "trigger": "Explicit user request to download on-device language/Gemini Nano packs",
+          "dataTransmitted": "System model pack download managed by Android OS; user media and captions are never uploaded"
+        }
+      ],
+      "dataCollected": [
+        "None. Video, audio, images, project timelines, and captions stay on your device."
+      ],
+      "dataShared": [
+        "None. Files are exported only where you save or share them via Android's share sheet / FileProvider."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "Data Not Collected: fully local media capture/editing utility with zero ads, zero billing, and zero analytics.",
+        "categories": [
+          "Data Not Collected"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Projects and cached exports remain strictly on-device (allowBackup=false, fullBackupContent=false). Deleting a project or clearing app storage removes all private files and exports.",
+        "inAppControls": [
+          "Delete projects and cached exports directly inside the editor"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall permanently deletes private app projects; revoke CAMERA or RECORD_AUDIO anytime."
+      },
+      "specialNotes": [
+        "Zero ads, zero AD_ID, zero Play Billing, and zero Firebase.",
+        "AI captioning, translation, and prompt rewrite execute on-device only and refuse cloud fallback."
+      ]
+    },
+    {
+      "slug": "simple-pattern",
+      "name": "Simple Pattern (Vault Edition)",
+      "playDisplayName": "Simple Pattern",
+      "repoName": "SimplePattern-android",
+      "applicationId": "com.williamjiamin.simplepattern",
+      "wearNamespace": null,
+      "versionName": "1.1.0",
+      "versionCode": 2,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": null,
+      "wearVersionCode": null,
+      "wearMinSdk": null,
+      "wearTargetSdk": null,
+      "category": "Lifestyle / Haptics & Encrypted Local Vault",
+      "audience": "Adults 18+ / General (Parity WIP — PR #3 Held)",
+      "audienceCategory": "adults_18",
+      "status": "Parity WIP (PR #3 Hold)",
+      "policyPath": "/apps/simple-pattern/",
+      "legacyPolicyUrl": null,
+      "shortSummary": "Parity-WIP haptic & encrypted local media vault app (com.williamjiamin.simplepattern, distinct from com.williamjiamin.simplevibratorai) using AdMob 23.0.0 + UMP 2.2.0, Billing 7.1.1, EncryptedFile AES-256-GCM vault, and explicitly ZERO Firebase Analytics.",
+      "ads": {
+        "enabled": true,
+        "sdk": "com.google.android.gms:play-services-ads:23.0.0",
+        "umpSdk": "com.google.android.ump:user-messaging-platform:2.2.0",
+        "adMobAppId": "ca-app-pub-2188609218883864~5859517362",
+        "adIdDeclared": true,
+        "consentPath": "In-app privacy consent dialog (UMP)"
+      },
+      "billing": {
+        "enabled": true,
+        "sdk": "com.android.billingclient:billing-ktx:7.1.1",
+        "skus": [
+          "simplepattern_premium",
+          "remove_ads (legacy)"
+        ],
+        "parentGateRequired": false
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Explicitly ZERO Firebase Analytics or Crashlytics in build.gradle.kts and Kotlin source code (correcting a stale Firebase reference in the legacy bundled asset HTML)."
+      },
+      "backup": {
+        "allowBackup": false,
+        "wearAllowBackup": null,
+        "usesCleartextTraffic": null,
+        "summary": "allowBackup=false so AES-256-GCM EncryptedFile vault media, Room metadata, and biometric preferences stay strictly on the originating device."
+      },
+      "permissions": [
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used strictly by Google Mobile Ads (AdMob 23.0.0), UMP consent (2.2.0), and Google Play Billing (7.1.1); no developer backend exists.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "android.permission.CAMERA",
+          "shortName": "CAMERA",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Declared in AndroidManifest.xml (camera feature required=false) for parity vault media capture compatibility; currently unused in Kotlin runtime sources.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.RECORD_AUDIO",
+          "shortName": "RECORD_AUDIO",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Powers local AudioReactiveService haptic visualization from ambient sound; audio samples are processed in memory and never stored or uploaded.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.VIBRATE",
+          "shortName": "VIBRATE",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Drives local vibration patterns and haptic rhythms.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.USE_BIOMETRIC",
+          "shortName": "USE_BIOMETRIC",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Protects access to the local encrypted media vault using Android BiometricPrompt.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.READ_MEDIA_IMAGES",
+          "shortName": "READ_MEDIA_IMAGES",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Declared in AndroidManifest.xml for Android 13+ image vault import compatibility; runtime vault import uses the system document/photo picker (GetContent).",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.READ_MEDIA_VIDEO",
+          "shortName": "READ_MEDIA_VIDEO",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Declared in AndroidManifest.xml for Android 13+ video vault import compatibility; runtime vault import uses the system picker (GetContent).",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "android.permission.READ_EXTERNAL_STORAGE",
+          "shortName": "READ_EXTERNAL_STORAGE",
+          "module": "app",
+          "protectionLevel": "dangerous",
+          "maxSdkVersion": 32,
+          "flags": null,
+          "purpose": "Declared in AndroidManifest.xml (maxSdkVersion=32) for legacy Android 12 and older media import compatibility.",
+          "dataLeavesDevice": false
+        },
+        {
+          "name": "com.google.android.gms.permission.AD_ID",
+          "shortName": "AD_ID",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Used by Google Mobile Ads SDK (23.0.0) with UMP consent (2.2.0) for free-tier ad delivery.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "com.android.vending.BILLING",
+          "shortName": "BILLING",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Processes optional one-time Premium / ad-removal purchase via Google Play Billing (7.1.1).",
+          "dataLeavesDevice": true
+        }
+      ],
+      "wearPermissions": [],
+      "mergedPermissions": [],
+      "queries": {
+        "packages": [],
+        "intentActions": []
+      },
+      "localProcessing": [
+        "MediaVaultService encrypts imported files strictly on-device with Jetpack Security EncryptedFile (AES-256-GCM) and EncryptedSharedPreferences.",
+        "AudioReactiveService processes microphone audio locally for real-time vibration amplitude without recording or uploading audio.",
+        "BiometricService gates vault access on-device; Room database and DataStore preferences stay local."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "Google AdMob & UMP SDK (Google LLC)",
+          "protocol": "HTTPS",
+          "trigger": "Free-tier ad loading & UMP consent flow",
+          "dataTransmitted": "IP-derived approximate location, app interactions, diagnostics, and Advertising ID (AD_ID) / device IDs"
+        },
+        {
+          "endpoint": "Google Play Billing (Google LLC)",
+          "protocol": "Play IPC / HTTPS",
+          "trigger": "Optional premium purchase or restore",
+          "dataTransmitted": "Store purchase tokens and entitlement verification"
+        }
+      ],
+      "dataCollected": [
+        "No developer-server collection and no Firebase Analytics.",
+        "Google AdMob / UMP collects/shares IP-derived approximate location, app interactions, diagnostics, and Advertising ID / device IDs on ad-supported tiers."
+      ],
+      "dataShared": [
+        "Google LLC (AdMob / UMP and Google Play Billing) for advertising and purchase verification."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "Discloses third-party AdMob advertising/diagnostics/IDs on free tier; local AES-256-GCM media vault and biometric unlock never leave the device.",
+        "categories": [
+          "Identifiers (Device ID for third-party advertising on free tier)",
+          "Location (Coarse IP-derived approximate location via AdMob)",
+          "Usage Data & Diagnostics (AdMob interactions and diagnostics)"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Encrypted vault items, Room tables, and DataStore preferences live solely on-device (allowBackup=false). Removing vault items or uninstalling permanently destroys AES-256-GCM keys and files.",
+        "inAppControls": [
+          "Delete encrypted vault items inside the Vault screen",
+          "Manage ad consent via UMP privacy options"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall removes all local Room/EncryptedFile data."
+      },
+      "specialNotes": [
+        "Disambiguation: package com.williamjiamin.simplepattern (SimplePattern-android, currently Parity WIP with PR #3 on hold) is distinct from com.williamjiamin.simplevibratorai (Simple-Vibrator-AI-Android, which uses the Play display name 'Simple Pattern').",
+        "Zero Firebase Analytics: build.gradle.kts contains zero Firebase dependencies; any legacy Firebase mention in old bundled HTML is inaccurate and superseded here.",
+        "Manifest declares CAMERA, READ_MEDIA_IMAGES, READ_MEDIA_VIDEO, and READ_EXTERNAL_STORAGE (maxSdkVersion=32), while VaultScreen currently imports media via the system picker (GetContent)."
+      ]
+    },
+    {
+      "slug": "simple-math",
+      "name": "Lantern Island: Kids Math",
+      "playDisplayName": "Lantern Island: Kids Math",
+      "repoName": "SimpleMath-android",
+      "applicationId": "com.williamjiamin.simplemath",
+      "wearNamespace": null,
+      "versionName": "1.3.0",
+      "versionCode": 3,
+      "minSdk": 26,
+      "targetSdk": 36,
+      "wearVersionName": null,
+      "wearVersionCode": null,
+      "wearMinSdk": null,
+      "wearTargetSdk": null,
+      "category": "Education / Kids Math (Google Play Families)",
+      "audience": "Kids / Google Play Families (Ages 6-8)",
+      "audienceCategory": "kids_families",
+      "status": "Active",
+      "policyPath": "/apps/simple-math/",
+      "legacyPolicyUrl": "https://williamjiamin.github.io/simplemath-support/privacy-policy.html",
+      "shortSummary": "Google Play Families (Ages 6-8) kids math learning app with zero ads, zero AD_ID, zero tracking/analytics, zero accounts/UGC, offline d35a01..03 WebViews (blockNetworkLoads=true), ParentGateChallenge before Grown-ups & Play Billing, and in-app 'Erase on-device learning data'.",
+      "ads": {
+        "enabled": false,
+        "sdk": null,
+        "umpSdk": null,
+        "adMobAppId": null,
+        "adIdDeclared": false,
+        "consentPath": null
+      },
+      "billing": {
+        "enabled": true,
+        "sdk": "com.android.billingclient:billing:9.1.0",
+        "skus": [
+          "simplemath_premium_monthly ($4.99/mo)",
+          "simplemath_premium_annual ($29.99/yr w/ 7-day trial)",
+          "simplemath_premium_lifetime ($59.99)"
+        ],
+        "parentGateRequired": true
+      },
+      "analytics": {
+        "firebase": false,
+        "crashlytics": false,
+        "thirdPartyAnalytics": false,
+        "summary": "Zero ads, zero AD_ID, zero analytics, zero crash telemetry, zero user accounts, and zero social/UGC features."
+      },
+      "backup": {
+        "allowBackup": true,
+        "wearAllowBackup": null,
+        "usesCleartextTraffic": null,
+        "summary": "allowBackup=true using @xml/backup_rules and @xml/data_extraction_rules covering local DataStore learning progress when user OS backup is enabled."
+      },
+      "permissions": [
+        {
+          "name": "com.android.vending.BILLING",
+          "shortName": "BILLING",
+          "module": "app",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Processes optional parent-gated premium upgrades via Google Play Billing (9.1.0) strictly behind ParentGateChallenge.",
+          "dataLeavesDevice": true
+        }
+      ],
+      "wearPermissions": [],
+      "mergedPermissions": [
+        {
+          "name": "android.permission.INTERNET",
+          "shortName": "INTERNET (merged by billing:9.1.0)",
+          "module": "merged",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Not declared in app source AndroidManifest.xml; merged at build time by com.android.billingclient:billing:9.1.0 solely for Google Play Store purchase IPC behind the parent gate.",
+          "dataLeavesDevice": true
+        },
+        {
+          "name": "android.permission.ACCESS_NETWORK_STATE",
+          "shortName": "ACCESS_NETWORK_STATE (merged by billing:9.1.0)",
+          "module": "merged",
+          "protectionLevel": "normal",
+          "maxSdkVersion": null,
+          "flags": null,
+          "purpose": "Merged at build time by com.android.billingclient:billing:9.1.0 solely to verify store connectivity during parent-gated Billing requests.",
+          "dataLeavesDevice": false
+        }
+      ],
+      "queries": {
+        "packages": [],
+        "intentActions": [
+          "android.intent.action.TTS_SERVICE"
+        ]
+      },
+      "localProcessing": [
+        "1,640+ bundled narration audio clips play offline via Media3 ExoPlayer (1.5.1), falling back only to the local OS speech engine via <queries> TTS_SERVICE.",
+        "Interactive story/lesson d35a01..03 WebViews load strictly packaged file:///android_asset/... resources with blockNetworkLoads=true, domStorageEnabled=false, allowFileAccess=false, and allowContentAccess=false.",
+        "Optional learner display name, stars, streaks, stickers, and lesson mastery stay strictly in local DataStore (1.1.2).",
+        "ParentGateChallenge (two-digit multiplication challenge) gates Grown-ups settings and all Play Billing flows."
+      ],
+      "networkEndpoints": [
+        {
+          "endpoint": "Google Play Billing (Google LLC) — Parent-Gated Only",
+          "protocol": "Play IPC / HTTPS",
+          "trigger": "Only when an adult solves ParentGateChallenge and initiates or restores a subscription/lifetime unlock",
+          "dataTransmitted": "Google Play purchase tokens and subscription entitlement status handled by Google Play"
+        }
+      ],
+      "dataCollected": [
+        "None. Lantern Island: Kids Math collects no personal information from children or parents, displays zero ads, and operates no developer servers."
+      ],
+      "dataShared": [
+        "None. No data is shared with advertisers, analytics providers, or third parties (Google Play processes adult-initiated Billing purchases under Google Play's terms)."
+      ],
+      "applePrivacyAlignment": {
+        "summary": "Kids Category / Made for Kids compliant: Data Not Collected, zero third-party advertising, zero analytics, and Parental Gate before external links or In-App Purchases.",
+        "categories": [
+          "Data Not Collected"
+        ]
+      },
+      "retentionAndDeletion": {
+        "summary": "Optional learner progress (display name, stars, streaks, stickers) stays strictly on-device in DataStore Preferences.",
+        "inAppControls": [
+          "Grown-ups Panel (behind ParentGateChallenge) > 'Erase on-device learning data'"
+        ],
+        "osControls": "Android Settings > Apps > Clear storage or uninstall removes all local learning data."
+      },
+      "specialNotes": [
+        "Designed for Google Play Families (Ages 6-8) and Apple Kids Category.",
+        "Offline d35a01..03 WebViews enforce blockNetworkLoads=true so children cannot browse external websites.",
+        "App source AndroidManifest.xml declares ONLY com.android.vending.BILLING; Play Billing 9.1.0 merges INTERNET and ACCESS_NETWORK_STATE strictly for parent-gated Play Store IPC."
+      ]
+    }
+  ]
+}
