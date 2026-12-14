@@ -1,0 +1,61 @@
+/* Review guide: a reusable article with a numbered margin and native disclosures. */
+.review-guide {
+  color-scheme: dark;
+  --ink: #f2f6ff;
+  --text: #c8d7e9;
+  --accent: #7be7c1;
+  --hairline: #344860;
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: 0 clamp(1.1rem, 5vw, 3rem);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+  color: var(--text);
+  background: #091425;
+  overflow-wrap: anywhere;
+}
+.review-guide :is(header, nav, footer) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem 1.5rem;
+}
+.review-guide :is(header, footer) {
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--hairline);
+  font-size: .95rem;
+}
+.review-guide a { color: var(--accent); text-underline-offset: .22em; }
+.review-guide :is(header, footer) a { padding-block: .65rem; }
+.review-guide header > a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.review-guide :focus-visible { outline: 3px solid #ffd378; outline-offset: 4px; }
+.review-guide .skip { position: absolute; top: -15rem; padding: .7rem; background: #091425; }
+.review-guide .skip:focus { top: 1rem; }
+.review-guide .kicker, .review-guide .step {
+  color: var(--accent);
+  font: 700 .86rem/1.4 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.review-guide .kicker { margin: clamp(2.3rem, 8vw, 6rem) 0 1.3rem; }
+.review-guide :is(h1, h2, strong, summary) { color: var(--ink); }
+.review-guide h1 { font-size: clamp(2.15rem, 7.1vw, 4.9rem); letter-spacing: -.05em; line-height: 1.05; margin: 0; }
+.review-guide h2 { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.025em; margin: 0; scroll-margin-top: 2rem; }
+.review-guide .intro { max-width: 47ch; font-size: clamp(1.1rem, 2vw, 1.36rem); }
+.review-guide .jump { display: inline-block; font-weight: 700; background: var(--accent); color: #091425; padding: .75em 1.2em; border-radius: .45rem; text-decoration: none; margin-bottom: clamp(2.4rem, 8vw, 5rem); }
+.review-guide .jump span { margin-left: .6rem; }
+.review-guide section { display: grid; grid-template-columns: 16% minmax(0, 64ch); border-top: 1px solid var(--hairline); padding: clamp(1.6rem, 5vw, 3rem) 0; }
+.review-guide .step { font-size: 1.25rem; }
+.review-guide p:last-child { margin-bottom: 0; }
+.review-guide details { border-top: 1px solid var(--hairline); }
+.review-guide details:last-child { border-bottom: 1px solid var(--hairline); }
+.review-guide summary { cursor: pointer; font-weight: 650; padding: .85rem 0; }
+.review-guide summary:focus-visible { outline-offset: -2px; }
+.review-guide summary::marker { color: var(--accent); }
+.review-guide details p:last-child { margin: 0 0 1.2rem; }
+.review-guide aside { padding: .25rem 0 .25rem 1.2rem; border-left: 3px solid var(--accent); }
+.review-guide footer { border-top: 1px solid var(--hairline); border-bottom: none; }
+@media (max-width: 38rem) {
+  .review-guide section { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .review-guide header { gap: 0; }
+}
