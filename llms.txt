@@ -2,6 +2,9 @@
 
 > Official privacy policies, AndroidManifest.xml permission audits, Google Play Data Safety summaries, and Apple App Store Privacy alignment for mobile apps published by **RippaX Labs, LLC** (Delaware Limited Liability Company). Zero Firebase Analytics or Crashlytics across all 6 audited Android apps.
 
+## Product guides
+- [Simple Privacy Hider: read your scan and review permissions](https://privacy.rippaxlabs.com/apps/simple-privacy-hider/guide.html): What a uniqueness estimate means, where to review photo access on iPhone and Android, and how to verify your choice in Settings.
+
 ## Hub & Contacts
 - [RippaX Labs Privacy Hub](https://privacy.rippaxlabs.com/): 6-app privacy matrix & interactive permission explorer
 - [Machine-readable Manifest](https://privacy.rippaxlabs.com/data/apps-manifest.json): JSON ground truth covering all 7 `AndroidManifest.xml` files and Gradle SDK dependencies
