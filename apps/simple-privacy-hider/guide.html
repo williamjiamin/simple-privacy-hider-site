@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Simple Privacy Hider: read your scan and review permissions</title>
   <meta name="description" content="Understand a Simple Privacy Hider uniqueness estimate, review one app permission on iPhone or Android, and check what changed in Settings.">
@@ -32,6 +33,7 @@
     <h1>Read your scan.<br>Review one permission.</h1>
     <p class="intro">A scan shows what this app can read. To find out whether another app has access to your photos, check its permissions in Settings.</p>
     <a class="jump" href="#review">Find my settings <span aria-hidden="true">↓</span></a>
+    <p class="offline-link"><a href="#offline">How can I check what stays on my device?</a></p>
     <section aria-labelledby="estimate">
       <span class="step" aria-hidden="true">01</span>
       <div>
@@ -61,6 +63,13 @@
         <h2 id="verify">How do I know it changed?</h2>
         <p>Reopen the same permission in Settings and read the selected option. If it matches your choice, mark the mission done in <strong>Harden</strong>. A checkmark records your review. Your uniqueness estimate may stay the same.</p>
         <aside><strong>What about Labs?</strong> A change shown inside a lab applies to that in-app web view only. It does not change your browser, other apps or your device settings.</aside>
+        <details id="offline">
+          <summary>Check what stays on your device</summary>
+          <p><strong>Try it offline.</strong> On a test device, turn off all network connections before opening the app. Leave optional permissions off. Open Check → Display and try a local lab. If the results appear, those steps worked without a connection. This cannot show whether the app tried to connect.</p>
+          <p><strong>Compare the same steps.</strong> On an empty test profile, review app activity during launch, Display and the lab separately. Check again after reconnecting. A store lookup can start at launch, even without buying anything. Leave purchase and restore alone. If activity is missing or cannot be attributed, the result is unknown.</p>
+          <p><strong>Read the declaration separately.</strong> The privacy manifest describes tracking, collection and reasons for certain local operations. It is not a connection log. A network permission in a packaged app can come from billing. It shows capability, not what was sent.</p>
+          <p>Keep your results local. Record only the step, whether it worked and the number of connection attempts. Do not share raw logs, screenshots or device readings. Opening online help or the published guide uses the network.</p>
+        </details>
       </div>
     </section>
   </main>
