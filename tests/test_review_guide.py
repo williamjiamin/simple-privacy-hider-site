@@ -3,7 +3,12 @@ from pathlib import Path
 import json
 import os
 import xml.etree.ElementTree as ET
-from playwright.sync_api import sync_playwright
+import pytest
+
+CHROMIUM_BIN = os.getenv("CHROMIUM")
+if not CHROMIUM_BIN:
+    pytest.skip("CHROMIUM env var not set; skipping Playwright guide browser test", allow_module_level=True)
+sync_playwright = pytest.importorskip("playwright.sync_api").sync_playwright
 
 site = Path(__file__).resolve().parents[1]
 guide = site / "apps/simple-privacy-hider/guide.html"
