@@ -249,7 +249,10 @@ def test_seo_geo_and_edge_files_parity() -> None:
     root = ET.fromstring(sitemap_xml)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {el.text.strip() for el in root.findall("sm:url/sm:loc", ns) if el.text}
-    assert locs == set(CANONICAL_PAGES.values())
+    expected_locs = set(CANONICAL_PAGES.values()) | {
+        f"{CANONICAL_ORIGIN}/apps/simple-privacy-hider/guide.html"
+    }
+    assert locs == expected_locs
     assert f"{CANONICAL_ORIGIN}/404.html" not in locs
 
     llms = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
